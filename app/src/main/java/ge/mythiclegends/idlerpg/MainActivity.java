@@ -88,7 +88,9 @@ public class MainActivity extends Activity {
                 b = insets.getSystemWindowInsetBottom();
             }
             v.setPadding(l, t, r, b);
-            return insets;
+            // We already padded for the system bars; consume the insets so the WebView does not
+            // report them again through env(safe-area-inset-*) (that doubled the top/bottom gaps).
+            return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : insets.consumeSystemWindowInsets();
         });
 
         WebSettings s = web.getSettings();
