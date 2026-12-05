@@ -7,7 +7,32 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Runs the real game in headless Chromium: no JS errors or missing files, balance unchanged
+  # (tools/golden.json), one window at a time, and docs/ in sync with the app.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the headless browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Game checks (app)
+        run: python tools/test_game.py
+
+      - name: Web version is in sync
+        run: python tools/sync_web.py --check
+
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
