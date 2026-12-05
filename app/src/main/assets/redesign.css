@@ -1,0 +1,55 @@
+/* MYTHIC LEGENDS — PRESERVED-HERO VISUAL REDESIGN A1
+   Presentation-only overrides. No animation timings, combat rules or saves altered. */
+:root{--ml-ink:#070b14;--ml-panel:#111b2b;--ml-edge:#5f7390;--ml-gold:#e6bc70;--ml-gold-soft:#a67a42;--ml-text:#f2e9d8;--ml-muted:#a6b7cb;--ml-blue:#73b9e9;color-scheme:dark}
+html{background:#070b14!important}
+body{background:radial-gradient(ellipse 90% 36% at 50% -5%,#233754 0%,transparent 95%),linear-gradient(180deg,#0c1525 0%,#070b14 78%)!important;color:var(--ml-text)!important;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em}
+body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 90px,#fff1 91px,transparent 92px 190px);opacity:.14}
+header{background:linear-gradient(180deg,#1b2b42f5,#0d1727f7)!important;border-bottom:1px solid #b28c4e77!important;box-shadow:0 4px 22px #0008,inset 0 -1px #f4d59a16!important;padding-top:max(12px,env(safe-area-inset-top))!important}
+header:after{content:'';display:block;height:1px;background:linear-gradient(90deg,transparent,#e3b96970,transparent);margin-top:3px}
+header b,header .font-bold{letter-spacing:.025em}
+main{background:transparent!important;scroll-behavior:smooth}
+.card{background:linear-gradient(145deg,#19283b 0%,#101a2b 54%,#101724 100%)!important;border:1px solid #627b9666!important;border-radius:15px!important;box-shadow:inset 0 1px #ffffff0d,0 5px 18px #0005!important;position:relative}
+.card:before{content:'';position:absolute;inset:3px;border:1px solid #e9c78412;border-radius:12px;pointer-events:none}
+.btn{background:linear-gradient(180deg,#f4d59a,#bf8c42)!important;color:#1b1720!important;border:1px solid #f9dca0!important;box-shadow:inset 0 1px #fff8,0 3px 0 #6c492b,0 5px 12px #0006!important;text-shadow:0 1px #fff3;transition:filter .18s,transform .12s,box-shadow .12s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(2px)!important;box-shadow:inset 0 1px #fff4,0 1px 0 #6c492b!important}
+.btn2{background:linear-gradient(180deg,#273d54,#18283c)!important;color:#e3eaf2!important;border:1px solid #6d8296!important;box-shadow:inset 0 1px #ffffff17,0 3px 0 #0c1522,0 5px 10px #0004!important;text-shadow:none}
+.btn:disabled,.btn.off{filter:saturate(.3);opacity:.5}
+button:not(.btn){transition:background-color .15s,border-color .15s,filter .15s}
+input,select,textarea{background-color:#0b1525!important;border-color:#60738a88!important;color:#f0e9d8!important}
+input:focus,select:focus,textarea:focus{outline:1px solid #d8ad64!important;box-shadow:0 0 0 3px #e2b66c22!important}
+#nav{background:linear-gradient(180deg,#1a2b40f9,#0b1423fa)!important;border-top:1px solid #c09a5d77!important;box-shadow:0 -6px 24px #0008,inset 0 1px #fff1!important;padding-bottom:max(5px,env(safe-area-inset-bottom))!important;backdrop-filter:blur(12px)}
+#nav button{border-radius:10px!important;margin:2px!important;border:1px solid transparent;min-width:0}
+#nav button:hover{background:#334a6288!important;border-color:#c9a46d55}
+#nav button.active,#nav button[aria-selected="true"]{background:linear-gradient(180deg,#69513377,#253b52aa)!important;border-color:#d7ad64aa!important;box-shadow:inset 0 1px #f6da9d24}
+.tv>h2,.tv h2{color:#f2d6a2!important;letter-spacing:.035em;text-shadow:0 2px 7px #0008}
+#arena-title{color:#f5d69c!important;text-decoration-color:#c4a16b!important}
+#arena-weak{color:#c6d5e6!important}
+#scene{border:2px solid #c39c5f!important;border-radius:18px!important;box-shadow:0 0 0 3px #0c1726,0 10px 26px #0009,inset 0 0 18px #0007!important;isolation:isolate;overflow:hidden}
+#scene:after{content:'';position:absolute;inset:0;z-index:25;pointer-events:none;border-radius:16px;box-shadow:inset 0 0 28px 5px #060b1699,inset 0 0 0 1px #ffdfaa35;background:linear-gradient(180deg,#ffffff0a 0%,transparent 28%,transparent 70%,#0a14201c 100%)}
+/* World visuals: tint existing world backdrops without replacing or hiding art */
+.sc-sky{filter:saturate(.91) contrast(1.08)}
+.sc-bg{filter:saturate(.95) contrast(1.06)}
+.sc-ground{box-shadow:inset 0 4px 8px #fff1,inset 0 -8px 14px #0005}
+.sc-deco{opacity:.92}
+/* Preserve sprite image URLs, sizes, transforms, frame timing and source pixels */
+.sc-team,.sc-hero,.sc-mon,.sc-mn,.sc-mi,.pz,.pz-sprite{image-rendering:auto}
+#hero-box,#mon-box{background:linear-gradient(180deg,#18263a,#0a1422)!important;border-color:#b89459aa!important;box-shadow:inset 0 1px #fff1,0 4px 15px #0007!important}
+#hero-name,#mon-name{letter-spacing:.025em;text-shadow:0 1px 3px #000}
+#hero-box .hp-bar,#mon-box .mon-bar{box-shadow:0 0 9px #4ce6b533}
+#mon-info{border-color:#9c5b5b66!important}
+#log{background:#0a1320a6;border-radius:10px;padding:8px;border:1px solid #61789144}
+#heroes>.card,#pets>.card,#shop>.card,#inv>.card{border-color:#b3916266!important}
+#doll{background:radial-gradient(ellipse at center,#24384d,#101a2a);border-radius:12px;padding:6px}
+#gear-heroes button,#filters button,#board-tabs button{border-radius:9px!important}
+#p-av,#h-av{background:radial-gradient(circle at 30% 20%,#354d69,#0b1424)!important;border-color:#d4ab66!important;box-shadow:0 0 0 2px #15273b,0 4px 12px #0009!important}
+#splash{background:radial-gradient(circle at 50% 35%,#263f5b,#070b14 70%)!important}
+#splash .font-black,#splash h1{color:#f3d69f!important;text-shadow:0 3px 14px #000}
+#boosts,#ev-banner{border-color:#d2a65c55!important}
+#spell-btn{box-shadow:0 0 0 2px #171d2a,0 5px 16px #d69a5030!important}
+/* Consistent gold typography and icon framing across tabs */
+.text-amber-400,.text-amber-300{color:#f0c777!important}.text-slate-400{color:#a8b7ca!important}
+.border-slate-800{border-color:#435a7480!important}.bg-slate-900{background-color:#17263a!important}.bg-slate-950{background-color:#0a1422!important}
+.rounded-xl{border-radius:13px}.rounded-2xl{border-radius:16px}
+@media(min-width:700px){main{max-width:720px;width:100%;margin:0 auto!important;padding-left:22px!important;padding-right:22px!important}header{padding-left:max(16px,calc((100vw - 720px)/2))!important;padding-right:max(16px,calc((100vw - 720px)/2))!important}#nav{max-width:720px;margin:0 auto;border-left:1px solid #c09a5d44!important;border-right:1px solid #c09a5d44!important}}
+@media(max-width:380px){.card{border-radius:12px!important}#scene{border-radius:14px!important}header{padding-left:9px!important;padding-right:9px!important}}
+@media(prefers-reduced-motion:reduce){.card,.btn,button{transition:none!important}}

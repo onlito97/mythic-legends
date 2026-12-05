@@ -1,0 +1,12 @@
+/* Final visual consistency and accessibility. No script or combat changes. */
+:root{color-scheme:dark;--ml-gold:#e7bf7b;--ml-gold-soft:#ffe2aa;--ml-bg:#0a1322;--ml-outline:rgba(231,191,123,.35)}
+#scene{border:1px solid var(--ml-outline)!important;border-radius:13px!important;box-shadow:0 10px 32px #0008,inset 0 1px 0 #fff2!important}
+.card{border-radius:13px!important;box-shadow:0 3px 12px #0003;}
+.btn,button{transition:filter .15s ease,box-shadow .15s ease,background-color .15s ease}
+.btn:active,button:active{filter:brightness(1.1)}
+:where(button,a,input,select,[role="button"]):focus-visible{outline:2px solid #ffe4aa!important;outline-offset:2px}
+#nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#nav button{border-radius:10px}
+#scene .sc-fx .num{font-variant-numeric:tabular-nums}
+@media(max-width:390px){#nav button{min-width:0!important;padding-left:2px!important;padding-right:2px!important}#scene{border-radius:10px!important}}
+@media(prefers-reduced-motion:reduce){.btn,button{transition:none!important}}

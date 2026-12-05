@@ -1,0 +1,23 @@
+
+/* MYTHIC LEGENDS — A2 REALM ART. Presentation-only.
+   Original hero/monster WebP assets and gameplay logic untouched. */
+.bg-field{background-image:url("realms/field.webp")!important;background-repeat:no-repeat;background-size:cover;background-position:center 56%}
+#sc-bgs>i.bg-field{background-size:100% 100%!important;background-position:center!important}
+.bg-forest{background-image:url("realms/forest.webp")!important;background-repeat:no-repeat;background-size:cover;background-position:center 56%}
+#sc-bgs>i.bg-forest{background-size:100% 100%!important;background-position:center!important}
+.bg-volcano{background-image:url("realms/volcano.webp")!important;background-repeat:no-repeat;background-size:cover;background-position:center 56%}
+#sc-bgs>i.bg-volcano{background-size:100% 100%!important;background-position:center!important}
+.bg-ice{background-image:url("realms/ice.webp")!important;background-repeat:no-repeat;background-size:cover;background-position:center 56%}
+#sc-bgs>i.bg-ice{background-size:100% 100%!important;background-position:center!important}
+.bg-under{background-image:url("realms/under.webp")!important;background-repeat:no-repeat;background-size:cover;background-position:center 56%}
+#sc-bgs>i.bg-under{background-size:100% 100%!important;background-position:center!important}
+.bg-sky{background-image:url("realms/sky.webp")!important;background-repeat:no-repeat;background-size:cover;background-position:center 56%}
+#sc-bgs>i.bg-sky{background-size:100% 100%!important;background-position:center!important}
+
+/* Keep character and interaction layers above scenery. */
+#sc-bg{filter:saturate(1.02) contrast(1.03)!important}
+#sc-sky{opacity:.85}
+#sc-ground{opacity:.18;pointer-events:none}
+#sc-deco{opacity:.32;pointer-events:none}
+#scene:after{background:linear-gradient(180deg,#050a160a 0%,transparent 36%,transparent 72%,#05091424 100%)!important}
+@media(prefers-reduced-motion:reduce){#sc-bgs{transition:none!important}}
