@@ -96,6 +96,7 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
@@ -132,6 +133,9 @@ public class MainActivity extends Activity {
             }
         });
 
+        // The game files come from the APK, so the WebView's disk cache only ever held copies.
+        // Clear it on every launch so nothing piles up on the phone (the save game in localStorage is not touched).
+        web.clearCache(true);
         web.addJavascriptInterface(new AdBridge(), "AndroidAds");
         setupConsentAndAds();
 
@@ -192,7 +196,7 @@ public class MainActivity extends Activity {
                 });
     }
 
-    /** type is "gold", "atk", "spin" or "reb". The game gets onAdDone(type, earned, error) when the ad closes. */
+    /** type is the game's ad id ("gold", "atk", "spin", "reb", "off", "raid"). The game gets onAdDone(type, earned, error) when the ad closes. */
     private void showRewarded(String type) {
         RewardedAd ad = rewarded;
         if (ad == null) {
@@ -228,7 +232,13 @@ public class MainActivity extends Activity {
     private class AdBridge {
         @JavascriptInterface
         public void show(String type) {
-            if (!"gold".equals(type) && !"atk".equals(type) && !"spin".equals(type) && !"reb".equals(type)) return;
+            // Any short lowercase id the game uses ("gold", "atk", "spin", "reb", "off", "raid", ...).
+            // It goes back into JavaScript as text, so only plain letters are allowed.
+            // Anything else still gets an answer, so the game never stays stuck waiting for an ad.
+            if (type == null || !type.matches("[a-z]{1,12}")) {
+                js("onAdDone('', false, 'failed')");
+                return;
+            }
             main.post(() -> showRewarded(type));
         }
 

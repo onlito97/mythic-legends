@@ -18,29 +18,30 @@ function heroUI(){
  $('hero-box').innerHTML=solo?h.avatar:tm.map(i=>`<span class="relative text-2xl leading-none">${HEROES[i].avatar}<span class="absolute -bottom-1 -right-1 text-[10px]">${pIcon(i)}</span></span>`).join('');$('hero-box').style.boxShadow=S.premium.includes('dragon')?'0 0 16px #fbbf24':'';$('hero-name').textContent=(solo?h.name:`⚔️ გუნდი · ${tm.length} გმირი`)+(heroRank()>0?` 🎖️${heroRank()}`:'');$('h-atk').textContent=fmt(s.atk);$('h-def').textContent=fmt(s.def);
  $('pet-badge').textContent=solo&&p&&S.pets.includes(p.id)?p.icon:'🐾';$('pet-badge').classList.toggle('hidden',!solo);$('spell-btn').textContent='🔥 დარტყმა (-'+fmt(spellCost())+' MP)';bars()}
 function renderHeroes(){
- $('heroes').innerHTML=HEROES.map(h=>{const u=S.unlocked.includes(h.id),act=h.id===champId(),L=u?(S.levels[h.id]||1):1,ri=SAGA_LEAD.indexOf(h.key),en=LANG==='en',rl=ri>=0?REALMS[ri][1]+' '+realmName(ri):'';
+ const TM=team(),hOrd=h=>TM.includes(h.id)?0:S.unlocked.includes(h.id)?1:2; // v126: the fighting hero(es) on top, then unlocked, then locked
+ $('heroes').innerHTML=[...HEROES].sort((a,b)=>hOrd(a)-hOrd(b)||a.id-b.id).map(h=>{const u=S.unlocked.includes(h.id),act=TM.includes(h.id),L=u?(S.levels[h.id]||1):1,ri=SAGA_LEAD.indexOf(h.key),en=LANG==='en',rl=ri>=0?REALMS[ri][1]+' '+realmName(ri):'';
  return `<div class="card flex items-center justify-between ${act?'!border-amber-500':'opacity-80'}"><div class="flex items-center gap-3">${heroThumb(h)}
- <div><h3 class="font-bold text-xs">${h.name} ${u?`<span class="text-amber-400 font-mono">Lv.${L}</span>`:''}</h3>${elChip(h)}<p class="text-[9px] text-slate-400 max-w-[150px]">${h.desc}</p><p class="text-[9px] font-mono text-amber-300">${u?'':`Lv.${L}: `}❤️${fmt(hs(h,L,'hp'))} ⚔️${fmt(hs(h,L,'atk'))} 🛡️${fmt(hs(h,L,'def'))}</p><p class="text-[9px] font-mono text-slate-400">🔷${fmt(hs(h,L,'mp'))} 💚${fmt(hs(h,L,'regen'))}/წმ 🔹${fmt(hs(h,L,'mreg'))}/წმ · +${Math.round(h.gr*100)}%/დონე</p></div></div>
- ${act?`<div class="flex flex-col gap-1"><span class="text-[10px] text-emerald-400 font-bold text-center">⚔️ ${en?'Fights in this realm':'იბრძვის ამ სამყაროში'}</span><span class="text-[9px] text-amber-300 text-center">🎖️ ${en?'Rank':'წოდება'} ${heroRank()} · ×${fmt(rankMul())}</span>${planBtn(heroPlan(h.id),`levelHero(${h.id})`)}</div>`
- :leadId()<0&&u?`<button onclick="selectHero(${h.id})" class="btn">⭐ ${en?'Choose':'არჩევა'}</button>`
- :`<span class="text-[9px] text-slate-400 text-center max-w-[100px]">${rl}<br>${en?'realm hero':'სამყაროს გმირი'}${u?'':' 🔒'}</span>`}</div>`}).join('')}
+ <div><h3 class="font-bold text-xs">${h.name} ${u?`<span class="text-amber-400 font-mono">Lv.${L}</span>`:''}</h3>${elChip(h)}<p class="text-[9px] text-slate-400 max-w-[150px]">${h.desc}</p><p class="text-[9px] font-mono text-amber-300">${u?'':`Lv.${L}: `}❤️${fmt(hs(h,L,'hp'))} ⚔️${fmt(hs(h,L,'atk'))} 🛡️${fmt(hs(h,L,'def'))}</p>${(()=>{const p=petOf(h.id);if(!u||!p||!S.pets.includes(p.id))return '';const pl=S.petLv[p.id]||1;const ps=petStats(p,pl);return `<p class="text-[9px] font-mono text-purple-300">${p.icon} +❤️${fmt(ps.hp)} +⚔️${fmt(ps.atk)} +🛡️${fmt(ps.def)}</p>`})()}<p class="text-[9px] font-mono text-slate-400">🔷${fmt(hs(h,L,'mp'))} 💚${fmt(hs(h,L,'regen'))}/წმ 🔹${fmt(hs(h,L,'mreg'))}/წმ</p></div></div>
+ ${act?`<div class="flex flex-col gap-1"><span class="text-[10px] text-emerald-400 font-bold text-center">⚔️ ${en?'In the team':'იბრძვის'}</span>${h.id===leadId()?`<span class="text-[9px] text-amber-300 text-center">🎖️ ${en?'Rank':'წოდება'} ${heroRank()} · ×${fmt(rankMul())}</span>`:''}${planBtn(heroPlan(h.id),`levelHero(${h.id})`)}</div>`
+ :`<div class="flex flex-col gap-1 items-center"><span class="text-[9px] text-slate-400 text-center max-w-[110px]">🔒 ${en?'Joins with its pet':'შემოგიერთდებათ ცხოველით'}</span><button onclick="buyHero(${h.id})" class="btn ${S.crystals>=heroCry(h.id)?'':'off'}">🔓 ${fmt(heroCry(h.id))}💎</button></div>`}</div>`}).join('')}
 function renderPets(){
- $('pets').innerHTML=PETS.map(p=>{const u=S.pets.includes(p.id),hu=S.unlocked.includes(p.hero),a=u&&hu,L=u?(S.petLv[p.id]||1):petStart(),H=HEROES[p.hero];
- return `<div class="card flex items-center justify-between ${a?'!border-purple-500':''}"><div class="flex items-center gap-3"><div class="w-12 h-12 bg-slate-950 rounded-xl flex items-center justify-center text-2xl ${isEvo(p.id)?'ring-2 ring-amber-400 shadow-[0_0_12px_#f59e0b]':''}">${petSprKey(p)?spi(petSprKey(p),40):p.icon}</div>
- <div><h3 class="font-bold text-xs">${p.name} ${u?`<span class="text-purple-400 font-mono">Lv.${L}</span>`:''}</h3><p class="text-[9px] text-amber-300">👤 გმირი: ${H.avatar} ${H.name}</p><p class="text-[9px] text-purple-300 font-mono">+${fmt(Math.round(petPct(p,L,'atk')))}% ATK / +${fmt(Math.round(petPct(p,L,'def')))}% DEF · +${Math.round(p.gr*100)}%/დონე · მაქს. Lv.${petMax(p)}</p>${isEvo(p.id)?'<p class="text-[9px] text-amber-300 font-bold">✨ ევოლუცია: ბონუსი ×2</p>':''}</div></div>
- ${u?`<div class="flex flex-col gap-1"><span class="text-[10px] font-bold text-center ${hu?'text-emerald-400':'text-slate-500'}">${hu?'⚔️ იბრძვის':'⏸ გმირი არ არის'}</span>${L>=petMax(p)?(isEvo(p.id)?'<span class="text-[10px] text-emerald-400 font-bold text-center">MAX</span>':`<button onclick="evolvePet('${p.id}')" class="btn ${S.crystals>=petEvoCost(p)?'':'off'}" style="background:linear-gradient(90deg,#f59e0b,#a855f7)">✨ ევოლუცია<br>${fmt(petEvoCost(p))}💎</button>`):planBtn(petPlan(p.id),`levelPet('${p.id}')`)}</div>`
- :hu?`<button onclick="unlockPet('${p.id}')" class="btn">🔓 ${fmt(p.gold)}💰 ${p.cry}💎</button>`:`<span class="text-[9px] text-slate-500 text-center max-w-[90px]">🔒 ჯერ გახსენით ${H.avatar} ${H.name}</span>`}</div>`}).join('')}
+ const TM=team(),pOrd=p=>TM.includes(p.hero)?0:S.pets.includes(p.id)?1:2;
+ $('pets').innerHTML=[...PETS].sort((a,b)=>pOrd(a)-pOrd(b)||a.hero-b.hero).map(p=>{const u=S.pets.includes(p.id),hu=S.unlocked.includes(p.hero),a=u&&hu&&TM.includes(p.hero),ri=SAGA_LEAD.indexOf(HEROES[p.hero].key),L=u?(S.petLv[p.id]||1):petStart(),H=HEROES[p.hero];
+ return `<div data-pet="${p.id}" class="card flex items-center justify-between ${a?'!border-purple-500':''}"><div class="flex items-center gap-3"><div class="w-12 h-12 bg-slate-950 rounded-xl flex items-center justify-center text-2xl ${isEvo(p.id)?'ring-2 ring-amber-400 shadow-[0_0_12px_#f59e0b]':''}">${petSprKey(p)?spi(petSprKey(p),40):p.icon}</div>
+ <div><h3 class="font-bold text-xs">${p.name} ${u?`<span class="text-purple-400 font-mono">Lv.${L}</span>`:''}</h3><p class="text-[9px] text-amber-300">👤 გმირი: ${hIco(p.hero,16)} ${H.name}</p>${(()=>{const ps=petStats(p,L);return `<p class="text-[9px] text-purple-300 font-mono">❤️ ${fmt(ps.hp)} ⚔️ ${fmt(ps.atk)} 🛡️ ${fmt(ps.def)}</p>`})()}${isEvo(p.id)?'<p class="text-[9px] text-amber-300 font-bold">✨ ევოლუცია: სტატები ×2</p>':L<p.max?`<p class="text-[9px] text-slate-500">✨ ევოლუცია Lv.${p.max}-დან</p>`:''}</div></div>
+ ${u?`<div class="flex flex-col gap-1"><span class="text-[10px] font-bold text-center ${a?'text-emerald-400':'text-slate-500'}">${a?'⚔️ იბრძვის':!hu?'⏸ გმირი არ არის':ri>=0?`⏸ მოქმედებს: ${REALMS[ri][1]} ${realmName(ri)}`:'⏸ ამ სამყაროში არ მოქმედებს'}</span>${!isEvo(p.id)&&L>=p.max?`<button onclick="evolvePet('${p.id}')" class="btn ${S.crystals>=petEvoCost(p)?'':'off'}" style="background:linear-gradient(90deg,#f59e0b,#a855f7)">✨ ევოლუცია ${fmt(petEvoCost(p))}💎</button>`:''}${planBtn(petPlan(p.id),`levelPet('${p.id}')`)}</div>`
+ :`<span class="text-[9px] text-slate-500 text-center max-w-[100px]">🔒 გაიხსნება გმირთან ერთად: ${hIco(p.hero,16)} ${H.name}${ri>=0?` (${REALMS[ri][1]} ${realmName(ri)})`:''}</span>`}</div>`}).join('')}
 function renderShop(){
  const key=HEROES[S.hero].key;
- $('shop').innerHTML='<div class="card !p-2">'+mulBar()+'</div>'+SLOTS.map(sl=>`<div class="text-[10px] font-bold text-slate-400 pt-1">${sl[1]} ${sl[2]}</div>`+ITEMS.filter(i=>i.slot===sl[0]).map(it=>{const L=S.inv[it.id]||0,ok=it.cls==='all'||it.cls===key;
- return `<div class="card flex items-center justify-between ${ok?'!border-amber-500/40':''}"><div class="flex items-center gap-3"><div class="w-12 h-12 bg-slate-950 rounded-xl flex items-center justify-center">${itemIco(it,38)}</div>
- <div><h4 class="font-bold text-xs ${RAR[rarIdx(it)][1]}">${it.name}${starStr(it.id)}</h4><div class="text-[8px] ${RAR[rarIdx(it)][1]}">${RAR[rarIdx(it)][0]} · ${CLS[it.cls]}${ok&&it.cls!=='all'?' · ✨+25%':''}</div><div class="text-[9px] text-slate-300 font-mono">${L>=it.max?`Lv.${L}: ${istat(it,L,true)}`:`${L?`Lv.${L+1}: `:''}${istat(it,L+1,true)}`}</div><div class="text-[8px] text-slate-500">📈 +${Math.round(it.gr*100)}%/დონე · დონის ლიმიტი არ აქვს · ⭐ ${starOf(it.id)>=STAR_MAX?"MAX":`Lv.${starReq(it.id)}-ზე`}</div></div></div>
+ $('shop').innerHTML='<div class="card !p-2">'+mulBar()+'</div>'+SLOTS.map(sl=>`<div class="text-[10px] font-bold text-slate-400 pt-1">${sl[1]} ${sl[2]}</div>`+ITEMS.filter(i=>i.slot===sl[0]).sort((a,b)=>((b.cls===key)-(a.cls===key))||((b.cls==='all')-(a.cls==='all'))).map(it=>{const L=S.inv[it.id]||0,ok=it.cls==='all'||it.cls===key; /* v126: the hero's own items first */
+ return `<div class="card flex items-center justify-between ${ok?'!border-amber-500/40':''}"><div class="flex items-center gap-3"><div class="w-12 h-12 bg-slate-950 rounded-xl flex items-center justify-center ibg r${rarIdx(it)}">${itemIco(it,42)}</div>
+ <div><h4 class="font-bold text-xs ${RAR[rarIdx(it)][1]}">${it.name}${starStr(it.id)}</h4><div class="text-[8px] ${RAR[rarIdx(it)][1]}">${RAR[rarIdx(it)][0]} · ${clsIco(it.cls,14)} ${CLS[it.cls]}${ok&&it.cls!=='all'?(LANG==='en'?' · ✨ Your hero':' · ✨ შენი გმირის'):''}</div><div class="text-[9px] text-slate-300 font-mono">${L>=it.max?`Lv.${L}: ${istat(it,L,true)}`:`${L?`Lv.${L+1}: `:''}${istat(it,L+1,true)}`}</div><div class="text-[8px] text-slate-500">📈 ვითარდება გმირივით, დონის ლიმიტი არ აქვს · ⭐ ${starOf(it.id)>=STAR_MAX?"MAX":`Lv.${starReq(it.id)}-ზე`}</div></div></div>
  ${buyBtn(it)}</div>`}).join('')).join('');
  const keys=Object.keys(S.inv);$('inv-count').textContent=keys.length;
- const st=heroStats(S.hero);$('inv-stats').textContent=`${HEROES[S.hero].avatar} ⚔️ ${fmt(st.atk)}  🛡️ ${fmt(st.def)}  ❤️ ${fmt(st.maxHp)}  🔷 ${fmt(st.maxMp)}`;
- $('gear-heroes').innerHTML=team().map(i=>`<button onclick="selectHero(${i})" class="flex-1 rounded-xl px-1.5 py-1 text-[10px] font-bold border ${S.hero===i?'bg-amber-500 text-slate-950 border-amber-400':'bg-slate-950 border-slate-700 text-slate-300'}">${HEROES[i].avatar} ${HEROES[i].name.split(' ').pop()}</button>`).join('');
+ const st=heroStats(S.hero);$('inv-stats').innerHTML=`${hIco(S.hero,20)} ⚔️ ${fmt(st.atk)}  🛡️ ${fmt(st.def)}  ❤️ ${fmt(st.maxHp)}  🔷 ${fmt(st.maxMp)}`;
+ $('gear-heroes').innerHTML=team().map(i=>`<button onclick="selectHero(${i})" class="flex-1 rounded-xl px-1.5 py-1 text-[10px] font-bold border ${S.hero===i?'bg-amber-500 text-slate-950 border-amber-400':'bg-slate-950 border-slate-700 text-slate-300'} flex items-center justify-center gap-1">${hIco(i,20)} ${HEROES[i].name.split(' ').pop()}</button>`).join('');
  $('doll').innerHTML=SLOTS.map(sl=>{const e=gear()[sl[0]],it=e&&ITEMS.find(i=>i.id===e.id);
- return `<button onclick="openSlot('${sl[0]}')" class="card !p-1.5 flex flex-col items-center active:scale-95 ${it?'!border-emerald-500':'opacity-60'}"><span class="h-8 flex items-center">${it?itemIco(it,30):`<span class="text-2xl">${sl[1]}</span>`}</span><span class="text-[8px] text-slate-400 text-center leading-tight">${sl[2]}</span><span class="text-[8px] font-mono text-amber-400">${it?'Lv.'+(S.inv[it.id]||e.level):'ცარიელი'}</span></button>`}).join('');
+ return `<button onclick="openSlot('${sl[0]}')" class="card !p-1.5 flex flex-col items-center active:scale-95 ${it?'!border-emerald-500':'opacity-60'}"><span class="h-11 w-11 rounded-lg flex items-center justify-center ${it?`ibg r${rarIdx(it)}`:''}">${it?itemIco(it,40):`<span class="text-2xl">${sl[1]}</span>`}</span><span class="text-[8px] text-slate-400 text-center leading-tight">${sl[2]}</span><span class="text-[8px] font-mono text-amber-400">${it?'Lv.'+(S.inv[it.id]||e.level):'ცარიელი'}</span></button>`}).join('');
  $('filters').innerHTML=[['all','ყველა'],...SLOTS.map(s=>[s[0],s[1]])].map(f=>`<button onclick="invFilter='${f[0]}';renderShop()" class="px-2 py-0.5 rounded ${invFilter===f[0]?'bg-amber-500 text-slate-950':'bg-slate-800'}">${f[1]}</button>`).join('');
  const list=keys.map(id=>ITEMS.find(i=>i.id===id)).filter(it=>it&&(invFilter==='all'||it.slot===invFilter));
  $('inv').innerHTML=list.length?list.map(it=>{const w=wearer(it.id),e=w===S.hero;
@@ -64,13 +65,13 @@ function deltaStr(d){const p=[['atk','⚔️'],['def','🛡️'],['hp','❤️']
 function renderSlot(){
  if(!slotOpen)return;const sl=SLOTS.find(s=>s[0]===slotOpen),key=HEROES[S.hero].key,e=gear()[slotOpen],cur=e&&ITEMS.find(i=>i.id===e.id);
  const fit=i=>i.cls==='all'||i.cls===key;
- $('slot-title').textContent=`${sl[1]} ${sl[2]} · ყველა ვარიანტი`;$('slot-hero').textContent=`${HEROES[S.hero].avatar} ${HEROES[S.hero].name}`;
+ $('slot-title').textContent=`${sl[1]} ${sl[2]} · ყველა ვარიანტი`;$('slot-hero').innerHTML=`${hIco(S.hero,18)} ${HEROES[S.hero].name}`;
  $('slot-cur').innerHTML=cur?`<div class="flex items-center justify-between gap-2 bg-slate-950 rounded-xl p-2 border border-emerald-500/50"><span>ჩაცმულია: <b class="${RAR[rarIdx(cur)][1]}">${cur.icon} ${cur.name} Lv.${S.inv[cur.id]}</b></span><button onclick="unequip('${slotOpen}')" class="btn btn2 shrink-0">გახდა</button></div>`:'<div class="text-slate-500 bg-slate-950 rounded-xl p-2">სლოტი ცარიელია: აირჩიეთ ნივთი ქვემოთ.</div>';
  $('slot-mul').innerHTML=mulBar();
  const list=ITEMS.filter(i=>i.slot===slotOpen).sort((a,b)=>(fit(a)?0:1)-(fit(b)?0:1)||a.gold-b.gold);
  $('slot-list').innerHTML=list.map(it=>{const L=S.inv[it.id]||0,own=L>0,eq=!!(e&&e.id===it.id),ok=fit(it),r=RAR[rarIdx(it)];
   return `<div class="card !p-2.5 ${eq?'!border-emerald-500':ok?'!border-amber-500/40':'opacity-80'}">
-  <div class="flex items-center gap-2.5"><div class="w-11 h-11 bg-slate-950 rounded-xl flex items-center justify-center shrink-0">${itemIco(it,34)}</div>
+  <div class="flex items-center gap-2.5"><div class="w-11 h-11 bg-slate-950 rounded-xl flex items-center justify-center shrink-0 ibg r${rarIdx(it)}">${itemIco(it,40)}</div>
   <div class="flex-1 min-w-0"><div class="flex justify-between gap-2"><h4 class="font-bold text-xs truncate ${r[1]}">${it.name}${starStr(it.id)}</h4><span class="text-[9px] font-mono shrink-0 ${own?'text-amber-400':'text-slate-500'}">${own?`Lv.${L}`:'🔒 არ გაქვთ'}</span></div>
   <div class="text-[8px] ${r[1]}">${r[0]} · ${CLS[it.cls]}${it.soul?'':ok?' · ✨+25% კლასის ბონუსი':' · ⚠️ სხვა კლასის, ბონუსის გარეშე'}</div>
   <div class="text-[9px] text-slate-300 font-mono">${own?'':'Lv.1: '}${istat(it,Math.max(1,L))}</div>
@@ -116,8 +117,12 @@ function setMult(h=S.hero){const m={atk:1,def:1,hp:1,mp:1},g=Object.values(gear(
   s.t.forEach(([n,b])=>{if(c>=n)for(const k in b)m[k]+=b[k]/100})});
 
  return m}
-function renderSets(){const g=Object.values(gear());$('sets').innerHTML=SETS.map(s=>{const c=s.p.filter(id=>g.some(e=>e&&e.id===id)).length;
- return `<div class="card !p-2.5"><div class="flex justify-between text-xs font-bold"><span>${s.i} ${s.n}</span><span class="font-mono text-amber-400">${c}/${s.p.length}</span></div>`+s.t.map(([n,b])=>`<div class="text-[9px] ${c>=n?'text-emerald-400':'text-slate-500'}">${c>=n?'✅':'🔒'} ${n} ცალი: ${Object.entries(b).map(([k,v])=>`+${v}% ${k.toUpperCase()}`).join(' ')}</div>`).join('')+'</div>'}).join('')}
+/* v135: set bonuses are shown as the exact amount they add right now (hero + pet + gear), not as % */
+const SET_K={atk:['⚔️','maxHp'],def:['🛡️'],hp:['❤️'],mp:['💧']};
+function setBase(h){_noSet=true;try{return heroStats0(h)}finally{_noSet=false}}
+const setVal=(base,k,v)=>Math.round((k==='hp'?base.maxHp:k==='mp'?base.maxMp:base[k])*v/100);
+function renderSets(){const g=Object.values(gear()),base=setBase(S.hero);$('sets').innerHTML=SETS.map(s=>{const c=s.p.filter(id=>g.some(e=>e&&e.id===id)).length;
+ return `<div class="card !p-2.5"><div class="flex justify-between text-xs font-bold"><span>${s.i} ${s.n}</span><span class="font-mono text-amber-400">${c}/${s.p.length}</span></div>`+s.t.map(([n,b])=>`<div class="text-[9px] ${c>=n?'text-emerald-400':'text-slate-500'}">${c>=n?'✅':'🔒'} ${n} ცალი: ${Object.entries(b).map(([k,v])=>`+${fmt(setVal(base,k,v))} ${SET_K[k][0]}`).join(' · ')}</div>`).join('')+'</div>'}).join('')}
 function buyPremium(id){if(S.premium.includes(id))return;
  ask('⚠️ დემო რეჟიმი: რეალური გადახდა არ ხდება. გავააქტიუროთ სატესტოდ?',()=>{S.premium.push(id);snd('level');save();ui()})}
 function renderPremium(){const own=S.premium.includes('dragon');
@@ -125,12 +130,17 @@ function renderPremium(){const own=S.premium.includes('dragon');
  <div class="card !border-amber-500 space-y-2" style="background:linear-gradient(135deg,#1e1b4b,#451a03)"><div class="flex items-center gap-3"><div class="text-4xl">🐲</div><div><h3 class="font-black text-sm text-amber-300">დრაკონის ლორდის კომპლექტი</h3><div class="text-[9px] text-amber-200">უნიკალური · ლეგენდარული</div></div></div>
  <ul class="text-[10px] text-slate-200 space-y-0.5"><li>⚔️🛡️❤️🔷 +100% ყველა სტატი (ATK, DEF, HP, MP)</li><li>💚🔹 +100% სიცოცხლისა და მანის აღდგენა</li><li>💰 +100% ოქრო ყველა მონსტრზე და ოფლაინ</li><li>✨ ოქროს ბზინვა გმირზე</li></ul>
  ${own?'<div class="text-center text-emerald-400 text-xs font-bold">✅ აქტიურია</div>':`<button onclick="buyPremium('dragon')" class="btn w-full !py-2 !text-xs">შეძენა · $4.99</button>`}</div>`}
-function ui(){sceneTeam();try{chapterTint()}catch(e){}renderSkills();setTimeout(markBest,0);if(scPendLvl.length&&scVis()){const q=scPendLvl;scPendLvl=[];q.forEach((h,i)=>setTimeout(()=>sceneLevel(h),300+i*250))}renderReb();renderAscend();renderEvent();renderExtras();if(!$('quest-modal').classList.contains('hidden'))renderQuests();if(!$('tower-modal').classList.contains('hidden')&&!towerBusy&&!document.querySelector('.tw-banner'))renderTower();head();heroUI();renderHeroes();renderRegen();renderPets();renderShop();renderVault();renderSets();renderPremium();holdUI();renderProfile();navDots();if(mon&&$('mon-bounty'))drawMon();document.querySelectorAll('.mulbar').forEach(e=>e.innerHTML=mulBar());renderSlot()}
+function ui(){sceneTeam();try{renderStarter()}catch(e){}try{chapterTint()}catch(e){}renderSkills();setTimeout(markBest,0);if(scPendLvl.length&&scVis()){const q=scPendLvl;scPendLvl=[];q.forEach((h,i)=>setTimeout(()=>sceneLevel(h),300+i*250))}renderEvent();renderExtras();if(!$('quest-modal').classList.contains('hidden'))renderQuests();if(!$('tower-modal').classList.contains('hidden')&&!towerBusy&&!document.querySelector('.tw-banner'))renderTower();head();heroUI();renderTabs();holdUI();navDots();if(mon&&$('mon-bounty'))drawMon();document.querySelectorAll('.mulbar').forEach(e=>e.innerHTML=mulBar());renderSlot()}
 
-function tab(id){
- document.querySelectorAll('.tv').forEach(e=>e.classList.add('hidden'));$('tab-'+id).classList.remove('hidden');
+/* v138: speed: only the open tab is redrawn; the others are redrawn when you open them (they were all rebuilt on every change) */
+const TAB_R={heroes:()=>{renderHeroes();renderRegen()},pets:()=>renderPets(),shop:()=>{renderShop();renderVault();renderPremium()},inv:()=>{renderShop();renderSets()},profile:()=>{renderReb();renderAscend();renderProfile()}};
+let tabDirty=new Set(Object.keys(TAB_R));
+const curTab=()=>{for(const k of ['battle',...Object.keys(TAB_R)]){const e=$('tab-'+k);if(e&&!e.classList.contains('hidden'))return k}return 'battle'};
+function renderTabs(){const c=curTab();for(const k in TAB_R){if(k===c){TAB_R[k]();tabDirty.delete(k)}else tabDirty.add(k)}}
+function tab(id){_scvT=-1e9;
+ document.querySelectorAll('.tv').forEach(e=>e.classList.add('hidden'));$('tab-'+id).classList.remove('hidden');if(TAB_R[id]&&tabDirty.has(id)){try{TAB_R[id]()}catch(e){}tabDirty.delete(id)}
  document.querySelectorAll('.nb').forEach(b=>{b.classList.toggle('text-amber-400',b.dataset.t===id);b.classList.toggle('text-slate-400',b.dataset.t!==id)});
- if(id==='profile')renderProfile()}
+ if(id==='profile')renderProfile();try{navSeen(id);navDots()}catch(e){}}
 function subTab(v){
  [['shop','shop'],['vault','vault'],['premium','premium']].forEach(([e,k])=>$(e).classList.toggle('hidden',v!==k));
  [['st-shop','shop'],['st-vault','vault']].forEach(([e,k])=>$(e).className='py-2 rounded-xl '+(v===k?'bg-amber-500 text-slate-950':'text-slate-400'))}
@@ -234,25 +244,40 @@ function resetAll(){if(!wipeOk())return toast('დასადასტურე
 function offlineReward(sec){
  sec=Math.min(+sec||0,offCap());if(!(sec>60))return;/* v78: NaN guard */const quiet=sec<600;
  const g=Math.floor(sec/10*bounty(S.wave)*.5*goldMult(false)*vmul('glass'));if(g<=0)return;
+ /* v135: the team keeps fighting while you are away: about one monster every 20 s, counted in kills too */
+ const kills=Math.floor(sec/20);S.kills+=kills;
  S.gold+=g;S.offPend=sec>=1800?g:0;log(`💤 არყოფნისას: +${fmt(g)}💰`);save();if(quiet){toast(`💤 +${fmt(g)}💰`);return}
- const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);
- $('info-title').textContent='💤 კეთილი დაბრუნება!';
- $('info-text').innerHTML=`<div class="text-slate-400">არ იყავით ${h?h+' სთ ':''}${m} წთ</div><div class="text-3xl font-black text-amber-300">+${fmt(g)} 💰</div>`+(sec>=offCap()?`<div class="text-[10px] text-slate-500">მაქსიმუმი ${Math.round(offCap()/3600)} საათია (💤 ტალანტი ზრდის)</div>`:'')+(S.offPend&&adCapLeft()>0?`<button onclick="event.stopPropagation();showAd('off')" class="btn w-full !py-2 mt-1" style="background:linear-gradient(90deg,#16a34a,#0d9488)">📺 გააორმაგე: +${fmt(g)} 💰</button>`:'');
+ const en=LANG==='en',h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),cap=offCap(),pct=Math.min(100,sec/cap*100),full=sec>=cap;
+ const tm=en?`${h?h+'h ':''}${m}m`:`${h?h+' სთ ':''}${m} წთ`;
+ $('info-title').textContent=en?'💤 Welcome back!':'💤 კეთილი დაბრუნება!';
+ let heroes='';try{heroes=team().slice(0,5).map(id=>`<span class="off-h">${hIco(id,34)}</span>`).join('')}catch(e){}
+ $('info-text').innerHTML=`<div class="off-team">${heroes}</div>
+ <div class="text-slate-300 text-[11px]">${en?'Your team kept fighting for':'შენი გუნდი იბრძოდა'} <b class="text-amber-300">${tm}</b></div>
+ <div class="off-bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+ <div class="text-[9px] ${full?'text-rose-300':'text-slate-500'}">${full?(en?`Storage full! Max ${Math.round(cap/3600)}h (💤 talent increases it)`:`საცავი სავსეა! მაქსიმუმი ${Math.round(cap/3600)} სთ (💤 ტალანტი ზრდის)`):(en?`Storage: ${pct.toFixed(0)}% of ${Math.round(cap/3600)}h`:`საცავი: ${pct.toFixed(0)}% / ${Math.round(cap/3600)} სთ`)}</div>
+ <div class="off-grid"><div><div class="text-[9px] text-slate-400">${en?'Gold':'ოქრო'}</div><div class="text-2xl font-black text-amber-300">+${fmt(g)} 💰</div></div><div><div class="text-[9px] text-slate-400">${en?'Monsters':'მონსტრები'}</div><div class="text-2xl font-black text-rose-300">⚔️ ${fmt(kills)}</div></div></div>`+
+ (S.offPend&&adCapLeft()>0?`<button onclick="event.stopPropagation();showAd('off')" class="btn w-full !py-2 mt-1" style="background:linear-gradient(90deg,#16a34a,#0d9488)">📺 ${en?'Double it':'გააორმაგე'}: +${fmt(g)} 💰</button>`:'');
  snd('coin');$('info').classList.remove('hidden')}
-// NEW: მწვანე წერტილი ნავიგაციაში, როცა რამის აწევა შეგიძლიათ
+// v122: მწვანე წერტილი მხოლოდ ახალ შესაძლებლობაზე. ჩანართის ნახვის შემდეგ ქრება, სანამ რამე ახალი არ გაჩნდება.
+const NAV_SEEN={};const geo10=(c,g)=>c*(Math.pow(g,10)-1)/(g-1);
+function navReasons(){
+ const heroes=team().filter(i=>S.unlocked.includes(i)&&S.gold>=geo10(heroCost(i),HEROES[i].cg)).join(',');
+ const pets=PETS.filter(p=>S.unlocked.includes(p.hero)&&(S.pets.includes(p.id)?team().includes(p.hero)&&(S.petLv[p.id]||1)<petMax(p)&&S.gold>=geo10(petCost(p.id),p.cg):S.gold>=p.gold&&S.crystals>=p.cry)).map(p=>(S.pets.includes(p.id)?'l':'u')+p.id).join(',');
+ const shop=ITEMS.filter(it=>!S.inv[it.id]&&S.gold>=itemCost(it)&&S.crystals>=it.cry&&(it.cls==='all'||team().some(i=>HEROES[i].key===it.cls))).map(it=>it.id).join(',');
+ return {heroes,pets,shop}}
+function navSeen(id){const r=navReasons();if(id in r)NAV_SEEN[id]=r[id]}
 function navDots(){
- const heroes=team().some(i=>S.gold>=heroCost(i));
- const pets=PETS.some(p=>S.unlocked.includes(p.hero)&&(S.pets.includes(p.id)?(S.petLv[p.id]||1)<petMax(p)&&S.gold>=petCost(p.id):S.gold>=p.gold&&S.crystals>=p.cry));
- const shop=ITEMS.some(it=>(S.inv[it.id]||0)<it.max&&S.gold>=itemCost(it)&&(S.inv[it.id]||S.crystals>=it.cry)&&(it.cls==='all'||team().some(i=>HEROES[i].key===it.cls)));
- const m={battle:questReady(),heroes,pets,shop,profile:achReady().length>0||dailyReady()};
+ const r=navReasons(),fresh=t=>!!r[t]&&r[t]!==NAV_SEEN[t];
+ const m={battle:questReady(),heroes:fresh('heroes'),pets:fresh('pets'),shop:fresh('shop'),profile:achReady().length>0||dailyReady()};
  document.querySelectorAll('.nb').forEach(b=>{let d=b.querySelector('.ndot');const on=!!m[b.dataset.t];if(on&&!d){d=document.createElement('span');d.className='ndot';b.appendChild(d)}else if(!on&&d)d.remove()})}
 function showSouls(){
  const n=S.souls;
  $('info-title').textContent='🌌 მითიური სულები';
  $('info-text').innerHTML=`<div class="grid grid-cols-2 gap-2"><div class="bg-slate-950 rounded-xl p-2"><div class="text-2xl font-black text-purple-300">+${fmt(Math.round((soulPow(n)-1)*100))}%</div><div class="text-[10px]">ATK · DEF · HP</div></div><div class="bg-slate-950 rounded-xl p-2"><div class="text-2xl font-black text-amber-300">+${fmt(n*SOUL_GOLD)}%</div><div class="text-[10px]">💰 ოქრო</div></div></div><div class="text-emerald-400 font-bold">⏳ აღორძინებისას დაგემატებათ: +${fmt(S.runSouls)} 🌌</div><div class="text-cyan-300">👑 ყოველი ახალი ბოსი: +${bossSouls()} 🌌${soulRing()?' · 🌀 ბეჭედი +1':''}${S.soulTrap?' · 🏺 ×2':''}</div><div class="text-slate-400">ყოველი სული: +${SOUL_PCT}% ATK/DEF/HP (და მთლიანი ძალა ×1.0${SOUL_EXP}) და +${SOUL_GOLD}% ოქრო · გაქვთ ${fmt(n)} 🌌</div>`+'<div class="text-slate-500 pt-1">👑 ბოსები სულებს აგროვებენ და ისინი აღორძინებისას დაგემატებათ. 💎 კრისტალების მაღაზიაში: 🌀 სულების ბეჭედი (+1) და 🏺 სულების დამჭერი (×2), სულ 4-მდე სული თითო ბოსზე. სულები აღორძინებისას არ ნულდება.</div>';
  $('info').classList.remove('hidden')}
-function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hidden'),2200)}
+function toast(m){const t=$('toast');t.textContent=m;/* v137: when a window is open the message goes to the bottom, so it never covers the window title */t.classList.toggle('tlow',!![...document.querySelectorAll('.fixed.inset-0:not(.hidden)')].some(e=>e.id!=='toast'&&e.offsetParent!==null||getComputedStyle(e).display!=='none'));t.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hidden'),2200)}
 function ask(m,cb){$('ask-text').textContent=m;$('ask').classList.remove('hidden');$('ask-yes').onclick=()=>{$('ask').classList.add('hidden');cb()};$('ask-no').onclick=()=>$('ask').classList.add('hidden')}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function log(m){const d=document.createElement('div');d.textContent=m;const l=$('log');l.prepend(d);while(l.children.length>40)l.lastChild.remove()}
-function anim(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),260)}
+/* v138: the battle log is no longer shown, so it is kept as a short list in memory instead of hidden page elements */
+const LOG=[];function log(m){LOG.unshift(m);if(LOG.length>40)LOG.length=40}
+function anim(id,c){const e=$(id);if(!e)return;reCls(e,c);clearTimeout(e._an);e._an=setTimeout(()=>e.classList.remove(c),260)}

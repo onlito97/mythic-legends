@@ -1,10 +1,11 @@
 /* Mythic Legends — game data: heroes, pets, monsters, items, sets, realms, talents, relics, events, icons, achievements. Loaded in order by index.html; all files share one global scope. */
+/* v123: base HP/ATK/DEF/regen of every hero cut ×10 (the game was far too easy: 7 realms in 4 days); v126: all heroes but the knight cut ×10 again; v129: all heroes (and so their pets) ÷3 */
 const HEROES=[
-{id:0,key:'knight',name:'ფენიქსის რაინდი',avatar:'🧙‍♂️',hp:8000,atk:960,def:640,mp:800,regen:16,mreg:12,gr:.25,cm:1,cg:1.3,spell:2.5,gold:0,cry:0,req:1,desc:'ბალანსირებული მებრძოლი, სწრაფად ვითარდება.'},
-{id:1,key:'oracle',name:'ასტრალური ორაკული',avatar:'🧝‍♀️',hp:120000,atk:28800,def:19200,mp:12000,regen:240,mreg:180,gr:.3,cm:30,cg:1.38,spell:3.5,gold:25000,cry:15,req:12,desc:'მაღალი შეტევა და მანა, ძლიერი დარტყმა.'},
-{id:2,key:'guardian',name:'ქვესკნელის მცველი',avatar:'🧛‍♂️',hp:250000,atk:30000,def:20000,mp:20000,regen:5000,mreg:3000,gr:.5,cm:190,cg:1.55,spell:3,gold:1500000,cry:40,req:25,desc:'უძლიერესი დაცვა და სიცოცხლე.'},
-{id:3,key:'hunter',name:'ქარიშხლის მონადირე',avatar:'🦸‍♂️',hp:250000,atk:60000,def:20000,mp:60000,regen:5000,mreg:9000,gr:.55,cm:1500,cg:1.6,spell:4.5,gold:50000000,cry:200,req:40,realm:1,desc:'ელვისებური შეტევა: გუნდის უძლიერესი დარტყმა.'},
-{id:4,key:'assassin',name:'ჩრდილის მკვლელი',avatar:'🎭',hp:1500000,atk:600000,def:150000,mp:300000,regen:30000,mreg:50000,gr:.6,cm:15000,cg:1.65,spell:5,gold:5000000000,cry:400,req:60,realm:2,desc:'ჩრდილიდან ამოსული სასიკვდილო დარტყმები.'}];
+{id:0,key:'knight',name:'ფენიქსის რაინდი',avatar:'🧙‍♂️',hp:266.67,atk:32,def:21.33,mp:800,regen:0.53,mreg:12,gr:0.125,cm:1,cg:1.1485,spell:2.5,gold:0,cry:0,req:1,desc:'ბალანსირებული მებრძოლი, სწრაფად ვითარდება.'},
+{id:1,key:'oracle',name:'ასტრალური ორაკული',avatar:'🧝‍♀️',hp:400,atk:96,def:64,mp:12000,regen:0.8,mreg:180,gr:0.15,cm:30,cg:1.1872,spell:3.5,gold:25000,cry:15,req:12,desc:'მაღალი შეტევა და მანა, ძლიერი დარტყმა.'},
+{id:2,key:'guardian',name:'ქვესკნელის მცველი',avatar:'🧛‍♂️',hp:833.33,atk:100,def:66.67,mp:20000,regen:16.67,mreg:3000,gr:0.25,cm:190,cg:1.2728,spell:3,gold:1500000,cry:40,req:25,desc:'უძლიერესი დაცვა და სიცოცხლე.'},
+{id:3,key:'hunter',name:'ქარიშხლის მონადირე',avatar:'🦸‍♂️',hp:833.33,atk:200,def:66.67,mp:60000,regen:16.67,mreg:9000,gr:0.275,cm:1500,cg:1.2976,spell:4.5,gold:50000000,cry:200,req:40,realm:1,desc:'ელვისებური შეტევა: გუნდის უძლიერესი დარტყმა.'},
+{id:4,key:'assassin',name:'ჩრდილის მკვლელი',avatar:'🎭',hp:5000,atk:2000,def:500,mp:300000,regen:100,mreg:50000,gr:0.3,cm:15000,cg:1.3225,spell:5,gold:5000000000,cry:400,req:60,realm:2,desc:'ჩრდილიდან ამოსული სასიკვდილო დარტყმები.'}];
 const PETS=[
 {id:'pet_eagle',hero:0,name:'ასტრალური ქორი',icon:'🦅',atk:10,def:5,gr:0.18,cg:1.4,max:30,cm:1,gold:300,cry:10},
 {id:'pet_wolf',hero:1,name:'ყინულის მგელი',icon:'🐺',atk:25,def:15,gr:0.16,cg:1.5,max:30,cm:2,gold:1500,cry:30},
@@ -38,50 +39,50 @@ const REALM_MON=[null,
  MK([['ყინულის პინგვინი','🐧'],['ყინულის კრისტალის მგელი','🐆'],['ვენდიგო','🦌'],['კრისტალის მხოხავი','🦀'],['იეტი','🦍'],['ყინულის ჯადოქარი','🧙'],['ყინულის მშვილდოსანი','🏹'],['ყინულის დრაკონი','🐉']]),
  MK([['ქვესკნელის იმპი','😈'],['ჯოჯოხეთის ძაღლი','🐕'],['ზომბი','🧟'],['სულების მომკელი','💀'],['ხორცის გოლემი','🧟'],['შხამიანი მუტანტი','☣️'],['ობსიდიანის გოლემი','🗿'],['ჯოჯოხეთის ეშმაკი','👹']]),
  MK([['ქარიშხლის გარგოილი','🧚'],['ვარსკვლავური ბუ','🦅'],['ცის ვეშაპი','🐳'],['ჰარპია','🦅'],['მექანიკური ხვლიკი','🤖'],['გრიფონი','🦅'],['მექანიკური ურჩხული','🏹'],['ციური დრაკონი','🐉']])];
-const monType=w=>{const rm=REALM_MON[S.realm%REALM_MON.length];if(rm)return ((Math.floor((w-1)/40))%2?MONSTERS_B:rm)[(w-1)%8];return ((Math.floor((w-1)/40)+S.realm)%2?MONSTERS_B:MONSTERS)[(w-1)%8]};
+const monType=w=>{const rm=REALM_MON[S.realm%REALM_MON.length];if(rm)return rm[(w-1)%8];/* v122: სხვა სამყაროს მონსტრები აღარ ერევა */return ((Math.floor((w-1)/40)+S.realm)%2?MONSTERS_B:MONSTERS)[(w-1)%8]};
 /* BALANCE v10: თითო სლოტში 3 ნივთი (1 თითო გმირზე), სტატები გმირის კლასის მიხედვით, ×2 (v10) */
 const ITEM_MAX=99999; // items have no level cap (v19)
 const ITEMS=[
-{id:'phoenix_sword',name:'ტიტანის ურო',icon:'🔨',slot:'weapon',cls:'knight',atk:160,hp:200,gold:100,cry:0,max:ITEM_MAX,gr:0.25,cg:1.3},
-{id:'phoenix_armor',name:'ფენიქსის აბჯარი',icon:'🛡️',slot:'armor',cls:'knight',atk:48,def:80,hp:600,gold:120,cry:0,max:ITEM_MAX,gr:0.25,cg:1.3},
-{id:'astral_wand',name:'ასტრალური კვერთხი',icon:'🔮',slot:'weapon',cls:'oracle',atk:4800,hp:3000,mp:4800,gold:1500,cry:5,max:ITEM_MAX,gr:0.3,cg:1.38},
-{id:'astral_mantle',name:'ვარსკვლავური მანტია',icon:'🧥',slot:'armor',cls:'oracle',def:1200,hp:9000,mp:4800,gold:1800,cry:5,max:ITEM_MAX,gr:0.3,cg:1.38},
-{id:'guardian_axe',name:'მძიმე ცული',icon:'🪓',slot:'weapon',cls:'guardian',atk:10000,hp:60000,gold:12000,cry:15,max:ITEM_MAX,gr:0.5,cg:1.6},
-{id:'titan_armor',name:'ტიტანის აბჯარი',icon:'🛡️',slot:'armor',cls:'guardian',def:16000,hp:150000,gold:15000,cry:15,max:ITEM_MAX,gr:0.5,cg:1.6},
-{id:'phoenix_helm',name:'ფენიქსის ჩაფხუტი',icon:'⛑️',slot:'helmet',cls:'knight',atk:48,def:40,hp:480,gold:90,cry:0,max:ITEM_MAX,gr:0.25,cg:1.3},
-{id:'astral_hood',name:'ასტრალური ქუდი',icon:'🧙',slot:'helmet',cls:'oracle',def:600,hp:7200,mp:4800,gold:1300,cry:3,max:ITEM_MAX,gr:0.3,cg:1.38},
-{id:'guardian_helm',name:'მცველის მუზარადი',icon:'⛑️',slot:'helmet',cls:'guardian',def:8000,hp:120000,gold:10000,cry:10,max:ITEM_MAX,gr:0.5,cg:1.6},
-{id:'phoenix_gloves',name:'ფენიქსის ხელთათმანი',icon:'🧤',slot:'gloves',cls:'knight',atk:96,def:32,gold:80,cry:0,max:ITEM_MAX,gr:0.25,cg:1.3},
-{id:'astral_gloves',name:'ასტრალური ხელთათმანი',icon:'🧤',slot:'gloves',cls:'oracle',atk:2880,def:480,mp:4800,gold:1200,cry:3,max:ITEM_MAX,gr:0.3,cg:1.38},
-{id:'titan_gauntlet',name:'ტიტანის მკლავსაკრავი',icon:'🥊',slot:'gloves',cls:'guardian',atk:6000,def:6400,hp:60000,gold:9000,cry:10,max:ITEM_MAX,gr:0.5,cg:1.6},
-{id:'phoenix_boots',name:'ფენიქსის ჩექმა',icon:'🥾',slot:'boots',cls:'knight',atk:48,def:32,hp:400,gold:85,cry:0,max:ITEM_MAX,gr:0.25,cg:1.3},
-{id:'astral_slippers',name:'ასტრალური ფეხსაცმელი',icon:'👟',slot:'boots',cls:'oracle',def:480,hp:6000,mp:4800,gold:1100,cry:3,max:ITEM_MAX,gr:0.3,cg:1.38},
-{id:'titan_greaves',name:'ტიტანის კოჭსაცმელი',icon:'🥾',slot:'boots',cls:'guardian',def:6400,hp:100000,gold:9500,cry:10,max:ITEM_MAX,gr:0.5,cg:1.6},
-{id:'phoenix_amulet',name:'ფენიქსის ამულეტი',icon:'📿',slot:'amulet',cls:'knight',atk:80,hp:400,gold:130,cry:0,max:ITEM_MAX,gr:0.25,cg:1.3},
-{id:'phoenix_ring',name:'ფენიქსის ბეჭედი',icon:'💍',slot:'ring',cls:'knight',atk:104,def:20,gold:115,cry:0,max:ITEM_MAX,gr:0.25,cg:1.3},
-{id:'phoenix_belt',name:'ფენიქსის სარტყელი',icon:'🎗️',slot:'belt',cls:'knight',atk:48,def:40,hp:520,gold:105,cry:0,max:ITEM_MAX,gr:0.25,cg:1.3},
-{id:'astral_amulet',name:'ასტრალური მედალიონი',icon:'📿',slot:'amulet',cls:'oracle',atk:2400,hp:6000,mp:8000,gold:1400,cry:4,max:ITEM_MAX,gr:0.3,cg:1.38},
-{id:'astral_ring',name:'ვარსკვლავური ბეჭედი',icon:'💍',slot:'ring',cls:'oracle',atk:3120,def:300,mp:6400,gold:1300,cry:3,max:ITEM_MAX,gr:0.3,cg:1.38},
-{id:'astral_belt',name:'ასტრალური სარტყელი',icon:'🎗️',slot:'belt',cls:'oracle',def:600,hp:7800,mp:4800,gold:1150,cry:3,max:ITEM_MAX,gr:0.3,cg:1.38},
-{id:'titan_amulet',name:'ტიტანის გულსაკიდი',icon:'📿',slot:'amulet',cls:'guardian',atk:5000,hp:100000,gold:11000,cry:12,max:ITEM_MAX,gr:0.5,cg:1.6},
-{id:'titan_ring',name:'ტიტანის ბეჭედი',icon:'💍',slot:'ring',cls:'guardian',atk:6500,def:4000,hp:60000,gold:10000,cry:10,max:ITEM_MAX,gr:0.5,cg:1.6},
-{id:'titan_belt',name:'ტიტანის სარტყელი',icon:'🎗️',slot:'belt',cls:'guardian',def:8000,hp:130000,gold:10500,cry:10,max:ITEM_MAX,gr:0.5,cg:1.6},
-{id:'storm_bow',name:'ქარიშხლის მშვილდი',icon:'🏹',slot:'weapon',cls:'hunter',atk:140000,hp:150000,gold:200000,cry:45,max:ITEM_MAX,gr:0.55,cg:1.65},
-{id:'storm_armor',name:'ქარიშხლის აბჯარი',icon:'🧥',slot:'armor',cls:'hunter',atk:42000,def:50000,hp:450000,gold:180000,cry:40,max:ITEM_MAX,gr:0.55,cg:1.65},
-{id:'storm_hood',name:'ქარიშხლის კაპიუშონი',icon:'🎭',slot:'helmet',cls:'hunter',atk:42000,def:25000,hp:360000,gold:150000,cry:35,max:ITEM_MAX,gr:0.55,cg:1.65},
-{id:'storm_gloves',name:'ქარიშხლის ხელთათმანი',icon:'🧤',slot:'gloves',cls:'hunter',atk:84000,def:20000,gold:140000,cry:35,max:ITEM_MAX,gr:0.55,cg:1.65},
-{id:'storm_boots',name:'ქარიშხლის ჩექმები',icon:'👢',slot:'boots',cls:'hunter',atk:42000,def:20000,hp:300000,gold:140000,cry:35,max:ITEM_MAX,gr:0.55,cg:1.65},
-{id:'storm_amulet',name:'ქარიშხლის ამულეტი',icon:'📿',slot:'amulet',cls:'hunter',atk:70000,hp:300000,mp:100000,gold:160000,cry:40,max:ITEM_MAX,gr:0.55,cg:1.65},
-{id:'storm_ring',name:'ქარიშხლის ბეჭედი',icon:'💍',slot:'ring',cls:'hunter',atk:91000,def:12500,mp:80000,gold:150000,cry:35,max:ITEM_MAX,gr:0.55,cg:1.65},
-{id:'storm_belt',name:'ქარიშხლის ქამარი',icon:'🎗️',slot:'belt',cls:'hunter',atk:42000,def:25000,hp:390000,gold:150000,cry:35,max:ITEM_MAX,gr:0.55,cg:1.65},
-{id:'shadow_daggers',name:'ჩრდილის ტყუპი ხანჯლები',icon:'🗡️',slot:'weapon',cls:'assassin',atk:900000,hp:900000,gold:2000000,cry:60,max:ITEM_MAX,gr:0.6,cg:1.7},
-{id:'shadow_vest',name:'ჩრდილის ჟილეტი',icon:'🦺',slot:'armor',cls:'assassin',atk:250000,def:300000,hp:2700000,gold:1800000,cry:55,max:ITEM_MAX,gr:0.6,cg:1.7},
-{id:'shadow_hood',name:'ჩრდილის ნიღაბი',icon:'🎭',slot:'helmet',cls:'assassin',atk:250000,def:150000,hp:2200000,gold:1500000,cry:50,max:ITEM_MAX,gr:0.6,cg:1.7},
-{id:'shadow_bracers',name:'მკვლელის სამაჯურები',icon:'🧤',slot:'gloves',cls:'assassin',atk:500000,def:120000,gold:1400000,cry:50,max:ITEM_MAX,gr:0.6,cg:1.7},
-{id:'shadow_boots',name:'უხმო ჩექმები',icon:'👢',slot:'boots',cls:'assassin',atk:250000,def:120000,hp:1800000,gold:1400000,cry:50,max:ITEM_MAX,gr:0.6,cg:1.7},
-{id:'shadow_amulet',name:'სისხლის ამულეტი',icon:'📿',slot:'amulet',cls:'assassin',atk:420000,hp:1800000,mp:600000,gold:1600000,cry:55,max:ITEM_MAX,gr:0.6,cg:1.7},
-{id:'shadow_ring',name:'შხამის ბეჭედი',icon:'💍',slot:'ring',cls:'assassin',atk:550000,def:75000,mp:480000,gold:1500000,cry:50,max:ITEM_MAX,gr:0.6,cg:1.7},
-{id:'shadow_belt',name:'შხამის ქამარი',icon:'🎗️',slot:'belt',cls:'assassin',atk:250000,def:150000,hp:2300000,gold:1500000,cry:50,max:ITEM_MAX,gr:0.6,cg:1.7}];
+{id:'phoenix_sword',name:'ტიტანის ურო',icon:'🔨',slot:'weapon',cls:'knight',atk:160,hp:200,gold:100,cry:0,max:ITEM_MAX,gr:0.125,cg:1.1485},
+{id:'phoenix_armor',name:'ფენიქსის აბჯარი',icon:'🛡️',slot:'armor',cls:'knight',atk:48,def:80,hp:600,gold:120,cry:0,max:ITEM_MAX,gr:0.125,cg:1.1485},
+{id:'astral_wand',name:'ასტრალური კვერთხი',icon:'🔮',slot:'weapon',cls:'oracle',atk:4800,hp:3000,mp:4800,gold:1500,cry:5,max:ITEM_MAX,gr:0.15,cg:1.1872},
+{id:'astral_mantle',name:'ვარსკვლავური მანტია',icon:'🧥',slot:'armor',cls:'oracle',def:1200,hp:9000,mp:4800,gold:1800,cry:5,max:ITEM_MAX,gr:0.15,cg:1.1872},
+{id:'guardian_axe',name:'მძიმე ცული',icon:'🪓',slot:'weapon',cls:'guardian',atk:10000,hp:60000,gold:12000,cry:15,max:ITEM_MAX,gr:0.25,cg:1.2952},
+{id:'titan_armor',name:'ტიტანის აბჯარი',icon:'🛡️',slot:'armor',cls:'guardian',def:16000,hp:150000,gold:15000,cry:15,max:ITEM_MAX,gr:0.25,cg:1.2952},
+{id:'phoenix_helm',name:'ფენიქსის ჩაფხუტი',icon:'⛑️',slot:'helmet',cls:'knight',atk:48,def:40,hp:480,gold:90,cry:0,max:ITEM_MAX,gr:0.125,cg:1.1485},
+{id:'astral_hood',name:'ასტრალური ქუდი',icon:'🧙',slot:'helmet',cls:'oracle',def:600,hp:7200,mp:4800,gold:1300,cry:3,max:ITEM_MAX,gr:0.15,cg:1.1872},
+{id:'guardian_helm',name:'მცველის მუზარადი',icon:'⛑️',slot:'helmet',cls:'guardian',def:8000,hp:120000,gold:10000,cry:10,max:ITEM_MAX,gr:0.25,cg:1.2952},
+{id:'phoenix_gloves',name:'ფენიქსის ხელთათმანი',icon:'🧤',slot:'gloves',cls:'knight',atk:96,def:32,gold:80,cry:0,max:ITEM_MAX,gr:0.125,cg:1.1485},
+{id:'astral_gloves',name:'ასტრალური ხელთათმანი',icon:'🧤',slot:'gloves',cls:'oracle',atk:2880,def:480,mp:4800,gold:1200,cry:3,max:ITEM_MAX,gr:0.15,cg:1.1872},
+{id:'titan_gauntlet',name:'ტიტანის მკლავსაკრავი',icon:'🥊',slot:'gloves',cls:'guardian',atk:6000,def:6400,hp:60000,gold:9000,cry:10,max:ITEM_MAX,gr:0.25,cg:1.2952},
+{id:'phoenix_boots',name:'ფენიქსის ჩექმა',icon:'🥾',slot:'boots',cls:'knight',atk:48,def:32,hp:400,gold:85,cry:0,max:ITEM_MAX,gr:0.125,cg:1.1485},
+{id:'astral_slippers',name:'ასტრალური ფეხსაცმელი',icon:'👟',slot:'boots',cls:'oracle',def:480,hp:6000,mp:4800,gold:1100,cry:3,max:ITEM_MAX,gr:0.15,cg:1.1872},
+{id:'titan_greaves',name:'ტიტანის კოჭსაცმელი',icon:'🥾',slot:'boots',cls:'guardian',def:6400,hp:100000,gold:9500,cry:10,max:ITEM_MAX,gr:0.25,cg:1.2952},
+{id:'phoenix_amulet',name:'ფენიქსის ამულეტი',icon:'📿',slot:'amulet',cls:'knight',atk:80,hp:400,gold:130,cry:0,max:ITEM_MAX,gr:0.125,cg:1.1485},
+{id:'phoenix_ring',name:'ფენიქსის ბეჭედი',icon:'💍',slot:'ring',cls:'knight',atk:104,def:20,gold:115,cry:0,max:ITEM_MAX,gr:0.125,cg:1.1485},
+{id:'phoenix_belt',name:'ფენიქსის სარტყელი',icon:'🎗️',slot:'belt',cls:'knight',atk:48,def:40,hp:520,gold:105,cry:0,max:ITEM_MAX,gr:0.125,cg:1.1485},
+{id:'astral_amulet',name:'ასტრალური მედალიონი',icon:'📿',slot:'amulet',cls:'oracle',atk:2400,hp:6000,mp:8000,gold:1400,cry:4,max:ITEM_MAX,gr:0.15,cg:1.1872},
+{id:'astral_ring',name:'ვარსკვლავური ბეჭედი',icon:'💍',slot:'ring',cls:'oracle',atk:3120,def:300,mp:6400,gold:1300,cry:3,max:ITEM_MAX,gr:0.15,cg:1.1872},
+{id:'astral_belt',name:'ასტრალური სარტყელი',icon:'🎗️',slot:'belt',cls:'oracle',def:600,hp:7800,mp:4800,gold:1150,cry:3,max:ITEM_MAX,gr:0.15,cg:1.1872},
+{id:'titan_amulet',name:'ტიტანის გულსაკიდი',icon:'📿',slot:'amulet',cls:'guardian',atk:5000,hp:100000,gold:11000,cry:12,max:ITEM_MAX,gr:0.25,cg:1.2952},
+{id:'titan_ring',name:'ტიტანის ბეჭედი',icon:'💍',slot:'ring',cls:'guardian',atk:6500,def:4000,hp:60000,gold:10000,cry:10,max:ITEM_MAX,gr:0.25,cg:1.2952},
+{id:'titan_belt',name:'ტიტანის სარტყელი',icon:'🎗️',slot:'belt',cls:'guardian',def:8000,hp:130000,gold:10500,cry:10,max:ITEM_MAX,gr:0.25,cg:1.2952},
+{id:'storm_bow',name:'ქარიშხლის მშვილდი',icon:'🏹',slot:'weapon',cls:'hunter',atk:140000,hp:150000,gold:200000,cry:45,max:ITEM_MAX,gr:0.275,cg:1.32},
+{id:'storm_armor',name:'ქარიშხლის აბჯარი',icon:'🧥',slot:'armor',cls:'hunter',atk:42000,def:50000,hp:450000,gold:180000,cry:40,max:ITEM_MAX,gr:0.275,cg:1.32},
+{id:'storm_hood',name:'ქარიშხლის კაპიუშონი',icon:'🎭',slot:'helmet',cls:'hunter',atk:42000,def:25000,hp:360000,gold:150000,cry:35,max:ITEM_MAX,gr:0.275,cg:1.32},
+{id:'storm_gloves',name:'ქარიშხლის ხელთათმანი',icon:'🧤',slot:'gloves',cls:'hunter',atk:84000,def:20000,gold:140000,cry:35,max:ITEM_MAX,gr:0.275,cg:1.32},
+{id:'storm_boots',name:'ქარიშხლის ჩექმები',icon:'👢',slot:'boots',cls:'hunter',atk:42000,def:20000,hp:300000,gold:140000,cry:35,max:ITEM_MAX,gr:0.275,cg:1.32},
+{id:'storm_amulet',name:'ქარიშხლის ამულეტი',icon:'📿',slot:'amulet',cls:'hunter',atk:70000,hp:300000,mp:100000,gold:160000,cry:40,max:ITEM_MAX,gr:0.275,cg:1.32},
+{id:'storm_ring',name:'ქარიშხლის ბეჭედი',icon:'💍',slot:'ring',cls:'hunter',atk:91000,def:12500,mp:80000,gold:150000,cry:35,max:ITEM_MAX,gr:0.275,cg:1.32},
+{id:'storm_belt',name:'ქარიშხლის ქამარი',icon:'🎗️',slot:'belt',cls:'hunter',atk:42000,def:25000,hp:390000,gold:150000,cry:35,max:ITEM_MAX,gr:0.275,cg:1.32},
+{id:'shadow_daggers',name:'ჩრდილის ტყუპი ხანჯლები',icon:'🗡️',slot:'weapon',cls:'assassin',atk:900000,hp:900000,gold:2000000,cry:60,max:ITEM_MAX,gr:0.3,cg:1.3447},
+{id:'shadow_vest',name:'ჩრდილის ჟილეტი',icon:'🦺',slot:'armor',cls:'assassin',atk:250000,def:300000,hp:2700000,gold:1800000,cry:55,max:ITEM_MAX,gr:0.3,cg:1.3447},
+{id:'shadow_hood',name:'ჩრდილის ნიღაბი',icon:'🎭',slot:'helmet',cls:'assassin',atk:250000,def:150000,hp:2200000,gold:1500000,cry:50,max:ITEM_MAX,gr:0.3,cg:1.3447},
+{id:'shadow_bracers',name:'მკვლელის სამაჯურები',icon:'🧤',slot:'gloves',cls:'assassin',atk:500000,def:120000,gold:1400000,cry:50,max:ITEM_MAX,gr:0.3,cg:1.3447},
+{id:'shadow_boots',name:'უხმო ჩექმები',icon:'👢',slot:'boots',cls:'assassin',atk:250000,def:120000,hp:1800000,gold:1400000,cry:50,max:ITEM_MAX,gr:0.3,cg:1.3447},
+{id:'shadow_amulet',name:'სისხლის ამულეტი',icon:'📿',slot:'amulet',cls:'assassin',atk:420000,hp:1800000,mp:600000,gold:1600000,cry:55,max:ITEM_MAX,gr:0.3,cg:1.3447},
+{id:'shadow_ring',name:'შხამის ბეჭედი',icon:'💍',slot:'ring',cls:'assassin',atk:550000,def:75000,mp:480000,gold:1500000,cry:50,max:ITEM_MAX,gr:0.3,cg:1.3447},
+{id:'shadow_belt',name:'შხამის ქამარი',icon:'🎗️',slot:'belt',cls:'assassin',atk:250000,def:150000,hp:2300000,gold:1500000,cry:50,max:ITEM_MAX,gr:0.3,cg:1.3447}];
 const PRIZES=[['gold',20,'💰'],['crystals',10,'💎'],['gold',60,'💰'],['crystals',20,'💎'],['gold',150,'💰'],['crystals',35,'💎'],['gold',400,'💰'],['crystals',60,'💎']];
 const WHEEL_W=[26,14,18,4,12,8,6,2];let wheelUnit=15;
 const prizeAmt=p=>p[0]==='gold'?p[1]*wheelUnit:p[1];
@@ -116,14 +117,14 @@ const REALM_HP=3,REALM_GOLD=1.5;
 // v22: სამყაროს სიგრძე იზრდება: 1-ლი 500 ტალღა, შემდეგ ყოველ სამყაროში +250 (750, 1000, 1250), მაქს. 1500
 const realmCap=r=>Math.min(1500,500+250*Math.max(0,Math.floor(+r||0)));
 Object.defineProperty(window,'REALM_CAP',{get(){try{return realmCap(S.realm)}catch(e){return 500}}});
-const ROMAN=n=>{const v=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let o='';for(const [k,r] of v)while(n>=k){o+=r;n-=k}return o};
+const ROMAN=n=>{if(!(n>=1&&n<4000))return String(n>=4000?Math.floor(n):'');const v=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let o='';for(const [k,r] of v)while(n>=k){o+=r;n-=k}return o};
 const realmName=(r=S.realm)=>REALMS[r%REALMS.length][0]+(r>=REALMS.length?' '+ROMAN(Math.floor(r/REALMS.length)+1):'');
 const realmIcon=(r=S.realm)=>REALMS[r%REALMS.length][1];
 const realmHp=()=>Math.min(1e200,Math.pow(REALM_HP,S.realm)),realmHpW=w=>Math.min(1e200,Math.pow(REALM_HP,S.realm*Math.min(1,w/REALM_CAP))), // სირთულე თანდათან იზრდება: ტალღა 1-ზე ×1, ტალღა 500-ზე ×3^სამყარო (ახალი სამყაროს დასაწყისი ყოველთვის გასავლელია)
  realmGold=()=>Math.pow(REALM_GOLD,S.realm);
 // 💠 ტალანტები (ღვთიური ნაპერწკლები). [id, icon, სახელი, აღწერა, მაქს. დონე, ფასი(დონე)]
 const TALENTS=[['t_atk','⚔️','ომის ღმერთი','გუნდის ATK ×1.2 ყოველ დონეზე',999,l=>1+Math.floor(l/4)],['t_hp','❤️','უკვდავება','HP და DEF ×1.2 ყოველ დონეზე',999,l=>1+Math.floor(l/4)],
- ['t_gold','💰','მიდასის ხელი','ოქრო ×1.25 ყოველ დონეზე',30,l=>1+Math.floor(l/5)],['t_pet','🐾','მხეცების მეფე','ცხოველების ბონუსი +40% ყოველ დონეზე',25,l=>2+Math.floor(l/5)],
+ ['t_gold','💰','მიდასის ხელი','ოქრო ×1.25 ყოველ დონეზე',30,l=>1+Math.floor(l/5)],['t_pet','🐾','მხეცების მეფე','ცხოველების სტატები +40% ყოველ დონეზე',25,l=>2+Math.floor(l/5)],
  ['t_spell','🔥','ცეცხლოვანი სული','🔥 დარტყმის ზიანი +50% ყოველ დონეზე',25,l=>1+Math.floor(l/5)],
  ['t_soul','🌌','სულების მწყემსი','+1 🌌 ყოველ ბრძოლაში დამარცხებულ ბოსზე',5,l=>10*(l+1)],['t_cd','⏳','დროის ოსტატი','აღორძინების ლოდინი −2 საათი',6,l=>8*(l+1)],['t_off','💤','ძილის ოსტატი','ოფლაინ შემოსავალი +4 საათი (მაქს. 24 სთ)',4,l=>3*(l+1)]];
 const tl=id=>(S.talents&&S.talents[id])||0;
@@ -136,7 +137,7 @@ const rl=id=>(S.relics&&S.relics[id])||0;
 const relicMul=st=>1+RELICS.filter(r=>r[3]===st).reduce((a,r)=>a+rl(r[0])*r[4],0)/100;
 const relicCount=()=>RELICS.reduce((a,r)=>a+rl(r[0]),0);
 function dropRelic(chance,src){if(Math.random()>=chance*(eventId()==='boss'?2:1)*(asc(10)?2:asc(3)?1.5:1))return '';const r=RELICS[Math.floor(Math.random()*RELICS.length)];
- if(rl(r[0])>=RELIC_MAX){S.crystals+=50;return ` 💍→+50💎`}S.relics[r[0]]=rl(r[0])+1;vib([40,30,40]);toast(`💍 რელიქვია: ${r[1]} ${r[2]} Lv.${rl(r[0])}!`);return ` 💍${r[1]}`}
+ if(rl(r[0])>=RELIC_MAX){if(src==='tower')return '';S.crystals+=50;return ` 💍→+50💎`}S.relics[r[0]]=rl(r[0])+1;vib([40,30,40]);toast(`💍 რელიქვია: ${r[1]} ${r[2]} Lv.${rl(r[0])}!`);return ` 💍${r[1]}`}
 // 📅 კვირის ღონისძიებები (ორშაბათიდან კვირამდე, ყველასთვის ერთნაირი)
 const EVENTS=[['gold','💰','ოქროს კვირა','×2 ოქრო მთელი კვირა'],['boss','👑','ბოსების შემოსევა','×2 რელიქვიის შანსი და +50% ზიანი ბოსებზე'],['souls','🌌','სულების კვირა','+1 🌌 ყოველ დამარცხებულ ბოსზე'],['tower','🏰','კოშკის კვირა','+2 ცდა კოშკში ყოველდღე']];
 const weekNo=()=>Math.floor((Date.now()/864e5+3)/7);
@@ -149,9 +150,11 @@ const LORDS=[['🐲','ტიამატი','heal2','💚','ორჯერ ა
  ['👸','ყინულის დედოფალი','shield6','🛡️','პირველ 6 დარტყმას ბლოკავს'],['💀','ჰადესი','reflect5','🔁','ყოველი დარტყმა გუნდს HP-ის 5%-ს აკლებს'],['🧞‍♂️','ზევსი','zap','🌩️','ყოველ 8 წამში ელვა გუნდს HP-ის 15%-ს აკლებს']];
 const lordOf=(r=S.realm)=>LORDS[r%LORDS.length];
 const bossAb=w=>w%5==0&&w>=50?BOSS_AB[(Math.floor(w/5)+S.realm)%BOSS_AB.length]:null;
-// 🐉 ცხოველების ევოლუცია: 30-ე დონის შემდეგ, 💎-ით. ბონუსი ×2, მაქს. დონე 50
-const PET_EVO_MAX=50,petEvoCost=p=>500*(p.hero+1),isEvo=id=>!!(S.petEvo&&S.petEvo[id]),petMax=p=>isEvo(p.id)?PET_EVO_MAX:p.max;
-const petPct=(p,l,k)=>p[k]*Math.pow(1+p.gr,l-1)*(isEvo(p.id)?2:1)*(1+.4*tl('t_pet'))*relicMul('pet');
+// 🐉 ცხოველების ევოლუცია: 30-ე დონიდან, 💎-ით. სტატები ×2, დონის ლიმიტი არ აქვს
+/* v128: pets have their own HP / ATK / DEF and level up like heroes, with no level cap. A pet's stats equal its hero's
+   base stats, grow by the hero's growth rate per level, double after evolution (from Lv.30), and are ADDED to the hero's stats. */
+const PET_EVO_MAX=1e9,PET_SHARE=1,petEvoCost=p=>500*(p.hero+1),isEvo=id=>!!(S.petEvo&&S.petEvo[id]),petMax=p=>1e9;
+const petStats=(p,l)=>{const h=HEROES[p.hero],f=PET_SHARE*Math.pow(1+h.gr,(l||1)-1)*(isEvo(p.id)?2:1)*(1+.4*tl('t_pet'))*relicMul('pet'),c=v=>Math.min(1e300,Math.round(v*f));return {hp:c(h.hp),atk:c(h.atk),def:c(h.def)}};
 // 🌟 დიდი აღორძინება
 // 🌟 დიდი აღორძინების დონეები: წოდება, ბონუსი და ეტაპები
 const ASC_RANKS=['—','🥉 ბრინჯაო','🥈 ვერცხლი','🥇 ოქრო','💎 პლატინა','🔷 ალმასი','🔮 მითიური','🌟 ლეგენდარული','👑 ღვთაებრივი'];
@@ -198,7 +201,7 @@ const AVATARS=['🧙‍♂️','🥷','👑','🧝‍♀️','🧛‍♂️','�
 const fullSet=()=>HIDS.some(h=>SETS.some(t=>t.p.every(id=>Object.values(gear(h)).some(e=>e&&e.id===id))));
 const ACHS=[['k1','პირველი სისხლი',s=>s.kills>=1,2],['k100','100 მონსტრი',s=>s.kills>=100,5],['k1000','1000 მონსტრი',s=>s.kills>=1000,15],['k10000','10000 მონსტრი',s=>s.kills>=10000,40],
 ['w10','ტალღა 10',s=>s.highestWave>=10,5],['w30','ტალღა 30',s=>s.highestWave>=30,15],['w50','ტალღა 50',s=>s.highestWave>=50,30],['w100','ტალღა 100',s=>s.highestWave>=100,60],
-['s1','პირველი სული',s=>s.souls>=1,20],['s10','10 სული',s=>s.souls>=10,50],['h3','ყველა გმირი',s=>s.unlocked.length>=3,30],['p3','ყველა ცხოველი',s=>s.pets.length>=3,30],['set','სრული სეტი',()=>fullSet(),40],['r1','ახალი სამყარო',s=>s.realm>=1,100],['h4','ქარიშხლის მონადირე',s=>s.unlocked.includes(3),60],['h5','ჩრდილის მკვლელი',s=>s.unlocked.includes(4),150],['rel5','5 რელიქვია',()=>relicCount()>=5,50],['evo','პირველი ევოლუცია',s=>Object.keys(s.petEvo||{}).length>=1,50],['r5','5 სამყარო',s=>s.realm>=5,300],['cal','28 დღე ზედიზედ',s=>s.daily.n>=28,150]];
+['s1','პირველი სული',s=>s.souls>=1,20],['s10','10 სული',s=>s.souls>=10,50],['h3','ყველა გმირი',s=>s.unlocked.length>=5,30],['p3','ყველა ცხოველი',s=>s.pets.length>=5,30],['set','სრული სეტი',()=>fullSet(),40],['r1','ახალი სამყარო',s=>s.realm>=1,100],['h4','ქარიშხლის მონადირე',s=>s.unlocked.includes(3),60],['h5','ჩრდილის მკვლელი',s=>s.unlocked.includes(4),150],['rel5','5 რელიქვია',()=>relicCount()>=5,50],['evo','პირველი ევოლუცია',s=>Object.keys(s.petEvo||{}).length>=1,50],['r5','5 სამყარო',s=>s.realm>=5,300],['cal','28 დღე ზედიზედ',s=>s.daily.n>=28,150]];
 const achReady=()=>ACHS.filter(a=>a[2](S)&&!(S.achClaimed||[]).includes(a[0]));
 function claimAch(id){const a=ACHS.find(x=>x[0]===id);if(!a||!a[2](S))return;S.achSeen=S.achSeen||[];if(!S.achSeen.includes(id))S.achSeen.push(id);S.achClaimed=S.achClaimed||[];if(S.achClaimed.includes(id))return;
  S.achClaimed.push(id);S.crystals+=a[3];toast(`🏆 ${a[1]}: +${a[3]} 💎`);snd('level');save();ui()}

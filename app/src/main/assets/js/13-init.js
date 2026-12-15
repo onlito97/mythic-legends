@@ -6,7 +6,7 @@ window.appBack=function(){
  save();return false};
 /* Init */
 window.onload=()=>{
- load();initAudio();initWheel();applyRealm();
+ load();try{if(syncPets())save()}catch(e){}initAudio();initWheel();applyRealm();
  $('nav').innerHTML=NAV.map(n=>`<button data-t="${n[0]}" onclick="tab('${n[0]}')" class="nb relative flex flex-col items-center py-1.5 text-slate-400"><span class="text-lg">${n[1]}</span><span class="text-[9px] font-bold">${n[2]}</span></button>`).join('');
  applyLang();
  ['pointerdown','touchend','click'].forEach(e=>document.addEventListener(e,resume));
@@ -15,7 +15,7 @@ window.onload=()=>{
  startBattle();tab('battle');subTab('shop');pauseUI();audioUI();
  offlineReward(away);
  if(bgmPending){const once=()=>{if(!bgmOn)toggleBGM();document.removeEventListener('pointerdown',once)};document.addEventListener('pointerdown',once)}
- ui();refreshBoost();if(!S.tut){if(S.kills>20)S.tut=1;else openTut()}setTimeout(maybeDaily,1500);setInterval(tick,1000);setInterval(()=>{if(document.hidden)return;save()},5000);
+ ui();refreshBoost();if(!S.tut){if(S.kills>20)S.tut=1;else openTut()}setTimeout(maybeDaily,1500);setInterval(tick,1000);{let sv=0;setInterval(()=>{if(document.hidden)return;if(saverOn&&(++sv%3))return;save()},5000)}try{saverWatch()}catch(e){}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();save()}else if(hiddenAt){const a=(Date.now()-hiddenAt)/1000;hiddenAt=0;offlineReward(a);ui();setTimeout(maybeDaily,800)}});
  window.addEventListener('pagehide',save);
  // NEW: კლავიატურა — Space/Enter: შეტევა, Q: დარტყმა, P: პაუზა, 1–6: ჩანართები
@@ -25,4 +25,8 @@ window.onload=()=>{
  setTimeout(()=>{$('splash').style.opacity=0;setTimeout(()=>$('splash').classList.add('hidden'),400)},250)};
 
 // PWA: ოფლაინ ქეში მხოლოდ HTTPS ჰოსტინგზე (Android აპის WebView-ში არ ირთვება)
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+/* v127: inside the Android app the game files are already on the phone, so the offline cache (service worker) only made a
+   second ~150 MB copy that kept growing. In the app it is never registered, and any copy left from older versions is removed. */
+const IN_APP=location.hostname==='appassets.androidplatform.net'||!!window.AndroidAds;
+if('serviceWorker' in navigator){if(IN_APP){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{})}
+ else if(location.protocol==='https:'||location.hostname==='localhost'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}}

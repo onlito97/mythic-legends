@@ -36,7 +36,7 @@
 <button onclick="openTut()" class="w-6">❓</button><button onclick="toggleMute()" id="mute" class="w-6">🔊</button>
 <input id="vol-range" type="range" min="0" max="100" value="70" oninput="setVol(this.value)" class="flex-1 min-w-0 accent-amber-500 h-1">
 <span id="vol" class="font-mono text-amber-400 w-7 text-right">70%</span>
-<button onclick="toggleBGM()" id="bgm" class="px-2 py-0.5 bg-slate-800 rounded text-purple-300 font-bold whitespace-nowrap shrink-0">🎵 BGM</button><button onclick="toggleFx()" id="fxq" class="px-2 py-0.5 bg-slate-800 rounded text-amber-300 font-bold ml-1 whitespace-nowrap shrink-0">✨ HQ</button>
+<button onclick="toggleBGM()" id="bgm" class="px-2 py-0.5 bg-slate-800 rounded text-purple-300 font-bold whitespace-nowrap shrink-0">🎵 BGM</button><span id="fxq" class="hidden"></span><button onclick="openSettings()" id="set-btn" class="px-2 py-0.5 bg-slate-800 rounded text-amber-300 font-bold ml-1 whitespace-nowrap shrink-0" aria-label="Settings">⚙️</button>
 </div>
 </header>
 
@@ -56,34 +56,31 @@
 <button onclick="manualAttack()" class="btn !py-3 !text-sm">⚔️ ხელით შეტევა</button>
 <button id="spell-btn" onclick="castSpell()" class="btn !py-3 !text-sm" style="background:linear-gradient(90deg,#06b6d4,#2563eb)">🔥 დარტყმა (-20 MP)</button>
 </div>
-<div id="hvs" class="relative card !p-3 flex items-start justify-between">
-<div class="flex flex-col items-center w-5/12">
-<div class="relative hidden"><div id="hero-box" class="min-w-[5rem] h-20 px-1 bg-slate-950 border-2 border-amber-500/50 rounded-2xl flex items-center justify-center gap-0.5 text-4xl"></div>
-<span id="pet-badge" class="absolute -bottom-2 -right-2 w-7 h-7 bg-slate-900 border border-slate-700 rounded-full flex items-center justify-center text-xs"></span></div>
-<h3 id="hero-name" class="font-bold text-xs truncate w-full text-center"></h3>
-<div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800 mt-1.5"><div id="hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-200"></div></div>
-<div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800 mt-1"><div id="mp-bar" class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-200"></div></div>
-<div id="hp-text" class="text-[9px] font-mono text-emerald-400 mt-1 text-center"></div>
-<div id="reg-text" class="text-[8px] font-mono text-slate-500 text-center"></div>
-<div class="text-[9px] font-mono text-slate-400 mt-1 flex justify-between w-full"><span>⚔️ <b id="h-atk" class="text-amber-400"></b></span><span>🛡️ <b id="h-def"></b></span></div>
+<div id="starter" class="hidden"></div>
+<div id="hvs" class="space-y-1.5">
+ <div id="hero-card" class="card !p-3 !border-emerald-500/40" style="background:linear-gradient(180deg,#064e3b33,#0f172a)">
+  <div class="relative hidden"><div id="hero-box" class="min-w-[5rem] h-20 px-1 bg-slate-950 border-2 border-amber-500/50 rounded-2xl flex items-center justify-center gap-0.5 text-4xl"></div> <span id="pet-badge" class="absolute -bottom-2 -right-2 w-7 h-7 bg-slate-900 border border-slate-700 rounded-full flex items-center justify-center text-xs"></span></div>
+  <div class="flex justify-between items-center"><h3 id="hero-name" class="font-bold text-xs truncate text-emerald-300"></h3><div class="text-[10px] font-mono text-slate-300 flex gap-3 shrink-0"><span>⚔️ <b id="h-atk" class="text-amber-400"></b></span><span>🛡️ <b id="h-def"></b></span></div></div>
+  <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800 mt-1.5"><div id="hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-200"></div></div>
+  <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800 mt-1"><div id="mp-bar" class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-200"></div></div>
+  <div class="flex justify-between mt-1"><div id="hp-text" class="text-[9px] font-mono text-emerald-400"></div><div id="reg-text" class="text-[8px] font-mono text-slate-500 text-right"></div></div>
+ </div>
+ <div class="hvs-vs"><span>VS</span></div>
+ <div id="mon-wrap" class="card !p-3 !border-rose-500/40 cursor-pointer" style="background:linear-gradient(180deg,#4c051933,#0f172a)" onclick="manualAttack()">
+  <div id="mon-box" class="hidden w-20 h-20 bg-slate-950 border-2 border-rose-500/50 rounded-2xl flex items-center justify-center text-4xl"></div>
+  <h3 id="mon-name" class="hidden"></h3>
+  <div id="mon-info" class="text-[11px] space-y-0.5"></div>
+  <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800 mt-1.5"><div id="mon-bar" class="h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-200"></div></div>
+  <div class="hidden"><span id="mon-hp"></span><span id="mon-bounty" class="text-amber-400 font-bold"></span></div>
+ </div>
 </div>
-<span class="text-xs font-black text-rose-500 italic opacity-70">VS</span>
-<div class="relative flex flex-col items-center w-5/12 cursor-pointer" onclick="manualAttack()" id="mon-wrap">
-<div id="mon-box" class="hidden w-20 h-20 bg-slate-950 border-2 border-rose-500/50 rounded-2xl flex items-center justify-center text-4xl"></div>
-<h3 id="mon-name" class="font-bold text-xs text-rose-400 truncate w-full text-center"></h3>
-<div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800 mt-1.5"><div id="mon-bar" class="h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-200"></div></div>
-<div class="text-[9px] font-mono mt-1 flex justify-between w-full"><span id="mon-hp"></span><span id="mon-bounty" class="text-amber-400 font-bold"></span></div>
-</div>
-</div>
-<div id="mon-info" class="card !p-2.5 text-[11px] space-y-0.5"></div>
 <div id="ev-banner" class="card !p-2 flex items-center gap-2 !border-amber-500/40" style="background:linear-gradient(90deg,#451a03aa,#1e1b4b)"></div>
 <div class="grid grid-cols-3 gap-1.5"><button id="ex-q" onclick="openQuests()" class="btn btn2 relative !py-2.5 !px-1 !text-[10.5px]"></button><button id="ex-t" onclick="tryOpen('tower')" class="btn btn2 !py-2.5 !px-1 !text-[10.5px]" style="border-color:#f59e0b66"></button><button id="ex-r" onclick="tryOpen('raid')" class="btn btn2 relative !py-2.5 !px-1 !text-[10.5px]" style="border-color:#ef444466"></button></div>
 <div id="boosts" class="card !p-2.5 space-y-2 text-xs"></div>
-<div class="card h-28 flex flex-col"><div class="text-[10px] font-bold text-slate-400 mb-1">📜 საბრძოლო ჟურნალი</div>
-<div id="log" class="flex-1 overflow-y-auto sb text-[10px] font-mono space-y-1 text-slate-300"></div></div>
+
 </section>
 
-<section id="tab-heroes" class="tv hidden space-y-3"><div class="card"><h2 class="font-black text-sm text-amber-400">🦸 გმირები</h2><p class="text-[10px] text-slate-400">ყოველ სამყაროს თავისი გმირი ჰყავს და ბრძოლაში მხოლოდ ის იბრძვის თავისი ცხოველით. ბოსის დამარცხება გმირს 🎖️ წოდებას ამატებს.</p></div><div class="card !p-2 mulbar"></div><div id="regen" class="space-y-2"></div><div id="heroes" class="space-y-3"></div></section>
+<section id="tab-heroes" class="tv hidden space-y-3"><div class="card"><h2 class="font-black text-sm text-amber-400">🦸 გმირები</h2><p class="text-[10px] text-slate-400">ყველა ნაყიდი გმირი ერთად იბრძვის, თავ-თავისი ცხოველით და აღჭურვილობით. რაინდის გარდა გმირები 💎-ით იყიდება და სამუდამოდ რჩება. ბოსის დამარცხება გმირს 🎖️ წოდებას ამატებს.</p></div><div class="card !p-2 mulbar"></div><div id="regen" class="space-y-2"></div><div id="heroes" class="space-y-3"></div></section>
 <section id="tab-pets" class="tv hidden space-y-3"><div class="card"><h2 class="font-black text-sm text-purple-400">🐾 ცხოველები</h2><p class="text-[10px] text-slate-400">თითო გმირს თავისი ცხოველი ჰყავს და მხოლოდ მას აძლიერებს.</p></div><div class="card !p-2 mulbar"></div><div id="pets" class="space-y-3"></div></section>
 
 <section id="tab-shop" class="tv hidden space-y-3">
@@ -159,7 +156,8 @@
 <div id="q-list" class="space-y-2"></div><div id="q-bonus"></div><div id="wq-list" class="space-y-2 border-t border-slate-700/60 pt-2"></div></div></div>
 <div id="ach-pop" class="hidden"></div><div id="defeat" class="hidden"></div>
 <div id="map-modal" class="hidden fixed inset-0 z-[57] bg-slate-950/90 flex items-center justify-center p-3" onclick="if(event.target===this)this.classList.add('hidden')"><div class="card !p-3 w-full max-w-sm space-y-1 max-h-[90vh] overflow-y-auto"><div class="flex justify-between items-center mb-1"><h3 class="font-black text-sm text-amber-300">🗺️ სამყაროს რუკა</h3><button onclick="$('map-modal').classList.add('hidden')" class="text-slate-400 font-bold px-2 text-lg leading-none">✕</button></div><div id="map-body"></div></div></div>
-<div id="raid-modal" class="hidden fixed inset-0 z-[57] bg-slate-950/90 flex items-center justify-center p-4" onclick="if(event.target===this&&!raidBusy)this.classList.add('hidden')"><div class="card !p-3 w-full max-w-xs space-y-2.5"><div class="flex justify-between items-center"><h3 class="font-black text-sm text-rose-300">🐲 კვირის რეიდი</h3><button onclick="if(!raidBusy)$('raid-modal').classList.add('hidden')" class="text-slate-400 font-bold px-2 text-lg leading-none">✕</button></div><div id="raid-body" class="space-y-2.5"></div></div></div>
+<div id="set-modal" class="hidden fixed inset-0 z-[58] bg-slate-950/85 flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')"><div class="card !p-3 w-full max-w-sm space-y-2"><div class="flex justify-between items-center"><h3 id="set-title" class="font-black text-sm text-amber-300">⚙️ პარამეტრები</h3><button onclick="$('set-modal').classList.add('hidden')" class="text-slate-400 font-bold px-2 text-lg leading-none">✕</button></div><div id="set-body" class="space-y-2"></div></div></div>
+<div id="raid-modal" class="hidden fixed inset-0 z-[57] bg-slate-950/90 flex items-center justify-center p-4" onclick="if(event.target===this){if(raidBusy)raidEnd(1);else this.classList.add('hidden')}"><div class="card !p-3 w-full max-w-sm space-y-2.5"><div class="flex justify-between items-center"><h3 class="font-black text-sm text-rose-300">🐲 კვირის რეიდი</h3><button onclick="if(raidBusy)raidEnd(1);else $('raid-modal').classList.add('hidden')" class="text-slate-400 font-bold px-2 text-lg leading-none">✕</button></div><div id="raid-body" class="space-y-2.5"></div></div></div>
 <div id="art-modal" class="hidden fixed inset-0 z-[58] bg-slate-950/90 flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')"><div class="card !p-3 w-full max-w-xs space-y-2.5"><div class="flex justify-end -mb-1"><button onclick="$('art-modal').classList.add('hidden')" class="text-slate-400 font-bold px-2 text-lg leading-none">✕</button></div><div id="art-body" class="space-y-2.5"></div></div></div>
 <div id="tower-modal" class="hidden fixed inset-0 z-[56] bg-slate-950/85 flex items-center justify-center p-4" onclick="if(event.target===this&&!towerBusy)this.classList.add('hidden')">
 <div class="card !p-4 w-full max-w-xs space-y-3" style="background:linear-gradient(160deg,#1e1b4b,#0f172a 60%,#451a03)"><div class="flex justify-between items-center"><h3 class="font-black text-sm text-amber-400">🏰 ბოსების კოშკი</h3><button onclick="if(!towerBusy)$('tower-modal').classList.add('hidden')" class="text-slate-400 font-bold px-2 text-lg">✕</button></div>

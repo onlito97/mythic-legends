@@ -2,11 +2,12 @@
 function startBattle(){stageBoss=0;atKills=0;clearTimeout(spT);clearTimeout(deathT);revived=false;dying=false;const s=stats();hp=s.maxHp;mp=s.maxMp;spawn();bars()}
 /* NEW v12: პირველი აღორძინების შემდეგ ერთი დარტყმით მოსაკლავი ტალღები ავტომატურად გამოიტოვება: ოქრო სრულად, ბოსის 💎 20%, 🌌 სული არა (თორემ სულების უსასრულო „ფერმა“ ჩნდებოდა). „🔒 ადგილზე“ რეჟიმში გამორთულია */
 function autoSkip(){if(S.hold||!(S.souls>0||S.lastReb>0||S.realm>0))return 0; // მხოლოდ პირველი აღორძინების შემდეგ (დამწყები ჩვეულებრივ თამაშობს)
- const s=stats();let n=0,g=0,c=0,so=0,rlc='';const gm=goldMult();
- while(n<5000){const w=S.wave,boss=w%5==0,m=monType(w),d=s.atk*(m[5]==='armor'?.75:1),ab=bossAb(w),rf=revMul(revKey(w));if(w>=REALM_CAP||(ab&&ab[0]==='shield')||!(d>=monHpAt(w,boss)*rf))break;
+ let s=stats(),n=0,g=0,c=0,so=0,rlc='';const gm=goldMult();
+ while(n<5000){const w=S.wave,boss=w%5==0,m=monType(w),ab=bossAb(w),rf=revMul(revKey(w)),need=monHpAt(w,boss)*rf,arm=m[5]==='armor'?.75:1;if(w>=REALM_CAP)break;
+  if(!(s.atk*arm>=need)){const s2=stats();if(s2.atk>s.atk&&s2.atk*arm>=need)s=s2;else break} // v125: bestiary bonuses earned while skipping count straight away // v125: shield bosses no longer stop the skip: a boss the hero one-shots is skipped like any other
   g+=Math.round(bounty(w)*gm*rf);revAdd(revKey(w));S.kills++;S.wk.kills++;qAdd('kill');bestAdd(m[0],1,true);
   if(boss){qAdd('boss');const first=w>S.soulWave;c+=bossCry(w,first);if(first){so+=bossSouls();S.soulWave=w}rlc+=dropRelic(.04)} // v77: როგორც ბრძოლაში: ბოსი = 💎 + (პირველად) 🌌 სული + რელიქვიის შანსი
-  S.wave++;n++}
+  S.wave++;n++;if(S.wave>S.highestWave)S.highestWave=S.wave} // rank (from the best wave) grows while skipping
  if(!n)return 0;S.gold+=g;S.crystals+=c;S.runSouls+=so;if(S.wave>S.highestWave)S.highestWave=S.wave;if(S.wave>S.wk.best)S.wk.best=S.wave;
  const msg=`⚡ გამოტოვდა ${fmt(n)} ტალღა: +${fmt(g)}💰${c?` +${fmt(c)}💎`:''}${so?` +${fmt(so)}🌌`:''}${rlc}`;
  if(n>=3)toast(msg);log(msg);if(so)vib(60);save();head();return n}
@@ -26,7 +27,7 @@ function spawn(){
  {mon.rk=revKey(w,mon.esc);const f=revMul(mon.rk);if(f>1){mon.max=mon.hp=Math.min(1e300,mon.max*f);mon.atk=Math.min(1e300,mon.atk*f);mon.bounty=Math.min(1e300,mon.bounty*f);mon.name+=` · ⟳+${Math.round((f-1)*100)}%`}}
  if(weakKills>0){mon.max=mon.hp=Math.max(1,mon.max*weakF);mon.atk*=Math.max(.3,weakF)}
  $('mon-box').style.opacity=1;drawMon();sceneSpawn();log(`⚔️ ${mon.name}!`)}
-function tick(){try{achWatch();if(S.realm>0)storyCheck()}catch(e){}
+function tick(){try{renderStarter()}catch(e){}try{achWatch();if(S.realm>0)storyCheck()}catch(e){}
  if(document.hidden)return;
  if(document.getElementById('pro')||!$('tut').classList.contains('hidden'))return; // v117: no fighting behind the prologue / tutorial // ფონში ბრძოლა ჩერდება; დაბრუნებისას ოფლაინ შემოსავალი ითვლება (ორმაგი დათვლის გარეშე)
  refreshBoost();
@@ -37,7 +38,7 @@ function tick(){try{achWatch();if(S.realm>0)storyCheck()}catch(e){}
  if(Math.random()<.08)sceneRoar();
  if(mon.trait==='drain')mp=Math.max(0,mp-Math.round(s.maxMp*.05));
  if(!mon.treasure){mon.tk=(mon.tk||0)+1;if(mon.tk>=STALL_T&&mon.hp>0){stallRetreat();return}}
- sceneAttack();{const c=Math.random()<CRIT_P;dmg(c?s.atk*2:s.atk,false,c)}
+ sceneAttack();petHit();{const c=Math.random()<CRIT_P;dmg(c?s.atk*2:s.atk,false,c)}
  if(mon&&mon.hp>0&&!dying)autoSkill(s);
  if(mon&&mon.treasure&&Date.now()-mon.t0>TREASURE_T){treasureEscape();bars();return}
  sceneMonName();
@@ -79,7 +80,7 @@ function monDown(){
  else{stageBoss=0;tries=0;if(!S.hold&&S.wave<REALM_CAP)S.wave++;else if(S.wave>=REALM_CAP&&!S.realmClear){S.realmClear=true;toast('🏆 სამყარო დაპყრობილია! 🌟 გადადით შემდეგ სამყაროში');vib([80,50,80])}}
  if(S.wave>S.highestWave)S.highestWave=S.wave;if(S.wave>S.wk.best)S.wk.best=S.wave;
  snd('coin');save();head();
- clearTimeout(spT);spT=setTimeout(()=>{dying=false;spawn();ui()},scVis()&&!lowfx?(dieStrip?1250:1050):600)}
+ clearTimeout(spT);spT=setTimeout(()=>{dying=false;spawn();ui()},scVis()&&!fxLow()?(dieStrip?1250:1050):600)}
 var weakKills=0,weakF=1;
 function heroDown(){
  if(S.vault.includes('feather')&&!revived){revived=true;hp=Math.min(stats().maxHp,Math.round(stats().maxHp*VV.feather/100));log('🕊️ ფენიქსის ბუმბულმა გაგაცოცხლათ!');return}

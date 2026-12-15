@@ -1,10 +1,25 @@
 /* Mythic Legends — scene effects, best upgrade hint, auto upgrade, hero skills. Loaded in order by index.html; all files share one global scope. */
 /* v18: სცენა უფრო ცოცხალი: ნაპერწკლები, მონსტრის უნარების ეფექტები, ბოსის გამოჩენა, სიარული ტალღებს შორის, კომბო, დონის ამაღლება */
-const scVis=()=>!document.hidden&&$('scene')&&$('scene').offsetParent;
+/* v138: the scene's visibility is checked at most every 120 ms (each check forced a re-layout) */
+let _scv=null,_scvT=-1e9;const scVis=()=>{if(document.hidden)return false;const t=performance.now();if(t-_scvT>120){_scvT=t;const e=$('scene');_scv=!!(e&&e.offsetParent)}return _scv};
 function sceneSparks(x,y,n,ch){for(let i=0;i<n;i++){const e=sceneFx('spark',ch||'✦',x,y,null,460);if(!e)return;const a=Math.random()*6.28,d=18+Math.random()*22;e.style.setProperty('--sx',Math.cos(a)*d+'px');e.style.setProperty('--sy',Math.sin(a)*d+'px')}}
 
-function hitStop(ms){const sc=$('scene');if(!sc||lowfx)return;sc.classList.add('hstop');clearTimeout(sc._hs);sc._hs=setTimeout(()=>sc.classList.remove('hstop'),ms||70)}
+function hitStop(ms){const sc=$('scene');if(!sc||fxLow())return;sc.classList.add('hstop');clearTimeout(sc._hs);sc._hs=setTimeout(()=>sc.classList.remove('hstop'),ms||70)}
 function sceneCrit(n){if(!scVis())return;hitStop(90);if(Math.random()<.45){const hs=[...document.querySelectorAll('#sc-team .sc-hero')];const he=hs[(scHeroI+hs.length-1)%hs.length];if(he)heroLine(HEROES[+he.dataset.h].key,'crit')}const m=scenePos($('sc-mi'));const rg=$('sc-mi').querySelector('.rig,.spr'),hh=rg?rg.offsetHeight:60;{const old=$('sc-fx')&&$('sc-fx').querySelector('.num.crit');if(old)old.remove()}const e=sceneFx('num crit','-'+fmt(n),m.x-14,m.y-hh*.14,'#fde047',850);scRe($('scene'),'critz');sceneSparks(m.x,m.y,8,'✦');if(mon&&mon.hp>0){scRe($('sc-mon'),'hit');const mo=$('sc-mon');mo.classList.add('critflash');setTimeout(()=>mo.classList.remove('critflash'),70)}}
+/* v120: the realm hero's pet lunges at the monster on every 4th hero attack. Visual only: its bonus is already in the hero's ATK/DEF. */
+/* v121: feedback when the active pet grows: the card flashes, a toast shows hero ATK before → after, and in battle the pet glows once. */
+let petGlow='';function petGain(p,o,evo){if(!p||!team().includes(p.hero)||!S.pets.includes(p.id))return;const s=stats(),g=s.atk-o.atk;
+ if(!evo)toast(`${p.icon} ❤️ +${fmt(Math.max(0,s.maxHp-o.maxHp))} ⚔️ +${fmt(Math.max(0,g))} 🛡️ +${fmt(Math.max(0,s.def-o.def))}`);petGlow=g>0?`⚔️ +${fmt(g)}`:'⬆';
+ const c=document.querySelector(`[data-pet="${p.id}"]`);if(c){c.classList.remove('pet-up');void c.offsetWidth;c.classList.add('pet-up')}if(scVis())petShine()}
+function petShine(){const el=document.querySelector('#sc-team .sc-pet');if(!el||!petGlow)return;const t=document.createElement('span');t.className='plv-t';t.textContent=petGlow;petGlow='';
+ el.classList.remove('plv');void el.offsetWidth;el.classList.add('plv');el.appendChild(t);setTimeout(()=>{el.classList.remove('plv');t.remove()},1500)}
+let petN=0;function petHit(){if(petGlow)petShine();if(fxLow()||!scVis()||(++petN)%4)return;const pl=document.querySelectorAll('#sc-team .sc-pet'),el=pl[Math.floor(Math.random()*pl.length)],mi=$('sc-mi');if(!el||!mi)return;
+ const a=el.getBoundingClientRect(),b=mi.getBoundingClientRect();el.style.setProperty('--px',Math.max(0,Math.round((b.left-a.right)*.75))+'px');
+ el.style.setProperty('--py',Math.round(((b.top+b.height*.55)-(a.top+a.height/2))*.6)+'px');el.classList.remove('patk');void el.offsetWidth;el.classList.add('patk');setTimeout(()=>el.classList.remove('patk'),el.classList.contains('pzp')?820:650);if(el.classList.contains('pfire'))petFireball(el,mi)}
+/* v121: the dragon stays put and spits a fireball: it leaves the mouth on attack frame 6 and flies to the monster */
+function petFireball(el,mi){setTimeout(()=>{const fx=$('sc-fx'),z=el.querySelector('.pza');if(!fx||!z||!mi.isConnected)return;const sc=$('scene').getBoundingClientRect(),a=z.getBoundingClientRect(),b=mi.getBoundingClientRect();
+ const x=a.left-sc.left+a.width*.9,y=a.top-sc.top+a.height*.32,e=document.createElement('div');e.className='pfb'+(el.classList.contains('evo')?' g':'');e.style.left=x+'px';e.style.top=y+'px';
+ e.style.setProperty('--dx',Math.round(b.left-sc.left+b.width*.4-x)+'px');e.style.setProperty('--dy',Math.round(b.top-sc.top+b.height*.5-y)+'px');fx.appendChild(e);setTimeout(()=>e.remove(),700)},470)}
 /* v118: the battle background is one still painting per realm (realms/*.webp). Life comes from a light particle layer:
    dust on the plains, spores in the forest, embers on the volcano, snow in the ice kingdom, soul wisps below, sparkles in the sky. */
 const AMB_N={field:10,forest:14,volcano:16,ice:22,under:10,sky:12};
@@ -13,7 +28,7 @@ function sceneAmbient(k){const a=$('sc-amb');if(!a)return;a.className='sc-amb am
   h+=`<i style="--x:${x}%;--y:${y}%;--t:${t}s;--d:${d.toFixed(2)}s;--s:${s}px;--dx:${dx}px"></i>`}
  a.innerHTML=h}
 function sceneWalk(){if(!scVis())return;const sc=$('scene');sc.classList.add('walk');const h=document.querySelector('#sc-team .sc-hero');if(h){const p=scenePos(h);sceneFx('slash','💨',p.x-34,p.y+12,null,380)}
- setTimeout(()=>{sc.classList.remove('walk')},lowfx?650:1000)}
+ setTimeout(()=>{sc.classList.remove('walk')},fxLow()?650:1000)}
 let scPendLvl=[];
 function sceneLevel(id){if(!scVis()){if(!scPendLvl.includes(id))scPendLvl.push(id);return}const he=document.querySelector(`#sc-team .sc-hero[data-h="${id}"]`);if(!he)return;scRe(he,'lvl');setTimeout(()=>he.classList.remove('lvl'),700);const p=scenePos(he);sceneFx('rise2','⬆️',p.x-8,p.y-20,'#fbbf24',1200);sceneSparks(p.x,p.y,6,'⭐')}
 function sceneRoar(){if(!scVis()||!mon||mon.hp<=0)return;scRe($('sc-mon'),'roar');const m=scenePos($('sc-mi'));sceneFx('slash','💢',m.x+8,m.y-34,null,380)}

@@ -17,7 +17,7 @@ function plan(costAt,lv,maxLv,cry){
  return{n,g,c,lv,ok:n>0&&g<=S.gold&&c<=S.crystals}}
 const itemPlan=it=>plan(L=>Math.round(it.gold*Math.pow(it.cg,L)),S.inv[it.id]||0,it.max,it.cry);
 const heroPlan=id=>{const H=HEROES[id];return plan(L=>Math.round(100*H.cm*Math.pow(H.cg,L-1)),S.levels[id]||1,Infinity)};
-const petPlan=id=>{const P=PETS.find(p=>p.id===id);return plan(L=>Math.round(200*P.cm*Math.pow(P.cg,L-1)),S.petLv[id]||1,petMax(P))};
+const petPlan=id=>{const P=PETS.find(p=>p.id===id),H=HEROES[P.hero];return plan(L=>Math.round(80*H.cm*Math.pow(H.cg,L-1)),S.petLv[id]||1,petMax(P))}; // v128: priced like its hero's levels (80%)
 const regenPlan=k=>plan(L=>Math.round(200*Math.pow(1.35,L)*Math.pow(1.31,S.wave-1)*.5),S.up[k]||0,UPMAX);
 function planBtn(pl,click,icon){
  return `<button onclick="${click}" class="btn ${pl.ok?'':'off'} leading-tight">${icon||'⬆️'} ${pl.n>1||buyMul!==1?'+'+pl.n+' · ':''}${fmt(pl.g)}💰${pl.c?' '+fmt(pl.c)+'💎':''}${pl.n>1?`<br><span class="font-normal opacity-80 text-[9px]">Lv.${pl.lv}→${pl.lv+pl.n}</span>`:''}</button>`}
@@ -32,9 +32,9 @@ function levelHero(id){if(!S.unlocked.includes(id))return;const pl=heroPlan(id);
 function unlockPet(id){const p=PETS.find(x=>x.id===id);if(S.pets.includes(id))return;
  if(!S.unlocked.includes(p.hero))return toast(`ჯერ გახსენით გმირი: ${HEROES[p.hero].name}`);
  if(S.gold<p.gold||S.crystals<p.cry)return toast('არ გაქვთ საკმარისი რესურსი!');
- grow(()=>{S.gold-=p.gold;S.crystals-=p.cry;S.petLv[id]=Math.min(p.max,petStart());S.pets.push(id)});snd('level');save();ui()}
-function petCost(id){const P=PETS.find(p=>p.id===id);return Math.round(200*P.cm*Math.pow(P.cg,(S.petLv[id]||1)-1))}
-function levelPet(id){const P=PETS.find(p=>p.id===id);if((S.petLv[id]||1)>=petMax(P))return toast('მაქსიმალური დონეა!');const pl=petPlan(id);if(!pl.ok)return noMoney(pl);grow(()=>{S.gold-=pl.g;S.petLv[id]=(S.petLv[id]||1)+pl.n});qAdd('up',pl.n);snd('level');save();ui()}
+ const o=stats();grow(()=>{S.gold-=p.gold;S.crystals-=p.cry;S.petLv[id]=Math.min(p.max,petStart());S.pets.push(id)});snd('level');save();ui();petGain(p,o)}
+function petCost(id){const P=PETS.find(p=>p.id===id),H=HEROES[P.hero];return Math.round(80*H.cm*Math.pow(H.cg,(S.petLv[id]||1)-1))}
+function levelPet(id){const P=PETS.find(p=>p.id===id);if((S.petLv[id]||1)>=petMax(P))return toast('მაქსიმალური დონეა!');const pl=petPlan(id);if(!pl.ok)return noMoney(pl);const o=stats();grow(()=>{S.gold-=pl.g;S.petLv[id]=(S.petLv[id]||1)+pl.n});qAdd('up',pl.n);snd('level');save();ui();petGain(P,o)}
 
 function itemCost(it){return Math.round(it.gold*Math.pow(it.cg,S.inv[it.id]||0))}
 function buy(id,eqNow){
@@ -61,7 +61,7 @@ const useRebAd=()=>{if(!S.rebAds||S.rebAds.day!==todayKey())S.rebAds={day:todayK
 function rebText(n){return (n?'':'⚠️ ამ ციკლში ბოსებისგან სული ჯერ არ შეგიგროვებიათ. ')+`აღორძინება: მიიღებთ +${fmt(n)} 🌌 სულს (სულ გექნებათ ${fmt(S.souls+n)} 🌌, ძალა +${fmt(Math.round((soulPow(S.souls+n)-1)*100))}%). ნივთები, დონეები და 💎 უნიკალური ნივთები ნულდება, გმირები, ცხოველები, ⭐ ვარსკვლავები, 🌌 სულები და კრისტალები რჩება.`}
 function doRebirth(){const n=S.runSouls;S.souls+=n;S.lastReb=Date.now();S.wave=1;S.soulWave=0;S.runSouls=0;S.hold=false;S.rev={};S.gold=150;S.levels=Object.fromEntries(HIDS.map(i=>[i,1]));S.inv={};S.equip={};S.vault=[];S.up={hp:0,mp:0};Object.keys(S.petLv).forEach(k=>S.petLv[k]=1);save();startBattle();ui();toast(`🔮 აღორძინება! +${fmt(n)} 🌌`)}
 function rebirth(){
- if(S.wave<rebMin())return toast('საჭიროა ტალღა '+rebMin()+'!');
+ if(S.wave<rebMin())return toast('საჭიროა მიმდინარე ტალღა '+rebMin()+'!');
  const n=S.runSouls;
  if(rebLeft()>0){
   if(!rebAdOk())return toast(`⏳ შემდეგი აღორძინება: ${hms(rebLeft())}`);
