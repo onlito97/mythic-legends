@@ -1,8 +1,8 @@
 /* Mythic Legends — balance formulas: monster HP/ATK, gold, souls, team stats. Loaded in order by index.html; all files share one global scope. */
 /* FIX: ოქრო ყოველ ტალღაზე იზრდება. ადრე ბოსი ×3.5-ს და ხარბი ×1.5-ს იძლეოდა, ამიტომ შემდეგ ტალღაზე ოქრო კლებულობდა.
    ახლა: ბაზა ×1.31 ყოველ ტალღაზე, ხარბი +25%, ბოსი +25% (ბოსის მთავარი ჯილდო კრისტალებია). ყველა შემთხვევაში შემდეგი ტალღა მეტს იძლევა. */
-const GOLD_BASE=20,GOLD_GROW=1.31,SOUL_PCT=15,SOUL_GOLD=10,REB_MIN=25,SOUL_EXP=1,HARD_W=30,HARD_HP=1.045,HARD_ATK=1.035;
-// BALANCE v6: 30-ე ტალღის შემდეგ მონსტრები უფრო სწრაფად ძლიერდებიან; სულები: +15% თითო და მთლიანი ძალა ×1.02 თითო სულზე
+const GOLD_BASE=20,GOLD_GROW=1.31,SOUL_PCT=1.5,SOUL_GOLD=1,REB_MIN=25,SOUL_EXP=1,HARD_W=30,HARD_HP=1.045,HARD_ATK=1.035;
+// BALANCE v6: 30-ე ტალღის შემდეგ მონსტრები უფრო სწრაფად ძლიერდებიან; სულები: +1.5% თითო (v140; ადრე 15%) და მთლიანი ძალა ×1.02 თითო სულზე
 const soulPow=n=>Math.min(1e250,(1+n*SOUL_PCT/100)*Math.pow(1+SOUL_EXP/100,n)); // v136: capped so it can never become Infinity
 const monHpAt=(w,boss)=>Math.min(1e300,Math.round(100*Math.pow(1.38,w-1)*Math.pow(HARD_HP,Math.max(0,w-HARD_W))*monType(w)[2]*(boss?3:1)*(w>=REALM_CAP?3.3:1)*realmHpW(w)));
 const monAtkAt=(w,boss)=>(w>=REALM_CAP?2:1)*realmHpW(w)*Math.min(1e300,Math.round(40*Math.pow(1.34,w-1)*Math.pow(HARD_ATK,Math.max(0,w-HARD_W))*monType(w)[3]*(boss?1.8:1)));

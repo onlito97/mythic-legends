@@ -28,7 +28,7 @@ function renderRaid(){const b=$('raid-body');if(!b||raidBusy)return;const r=raid
  ${!left&&(r.ads||0)<2?`<button onclick="showAd('raid')" class="btn btn2 w-full !py-2">📺 +1 შეტევა რეკლამით</button>`:''}`}
 /* v131: the raid is a real 30-second fight: every owned hero (with its pet) attacks the weekly boss in turn, as on the main battlefield */
 const RAID_SEC=30;
-function raidTeam(){const tm=team(),n=tm.length,hh=n>4?50:n>3?56:n>2?66:n>1?76:88;
+function raidTeam(){const tm=teamOrder(),n=tm.length,hh=n>4?50:n>3?56:n>2?66:n>1?76:88;
  return `<div class="raid-team">${tm.map((h,i)=>{const p=petOf(h),pz=pzHtml(h,hh),pt=p&&S.pets.includes(p.id)?p:null,fly=pt&&/eagle|raven/.test(pt.id),z=pt&&petzHtml(pt,fly,isEvo(pt.id),fly?30:28);
   return `<span class="twh twpz rth" id="rh${i}" style="z-index:${10-i%2};margin-bottom:${(i%2)*14}px">${pz||spi(heroSprKey(h),hh)}${z?`<span class="pt ptz${fly?' fly':''}" id="rp${i}">${z}</span>`:''}</span>`}).join('')}</div>`}
 let raidRun=null;
@@ -40,7 +40,7 @@ function raidGo(){if(raidBusy)return;if(!raidLeft())return toast('⏳ დღე�
  const go=document.createElement('div');go.className='grid grid-cols-2 gap-1.5';go.id='raid-ctl';
  go.innerHTML=`<button onclick="raidEnd()" class="btn btn2 !py-2">⏩ ${LANG==='en'?'Skip':'გამოტოვება'}</button><button onclick="raidEnd(1)" class="btn btn2 !py-2">✕ ${LANG==='en'?'Close':'დახურვა'}</button>`;$('raid-body').appendChild(go);
  if(T)T.classList.remove('hidden');
- const tm=team(),n=tm.length,re=(e,c)=>reCls(e,c),TICK=250,TOT=RAID_SEC*1000/TICK,gap=Math.max(1,Math.round(1000/TICK/n)),hits=Math.floor(TOT/gap),per=dmg/hits;
+ const tm=teamOrder(),n=tm.length,re=(e,c)=>reCls(e,c),TICK=250,TOT=RAID_SEC*1000/TICK,gap=Math.max(1,Math.round(1000/TICK/n)),hits=Math.floor(TOT/gap),per=dmg/hits;
  const RNG=['oracle','hunter'],COL={knight:'#fb923c',oracle:'#a78bfa',guardian:'#fbbf24',hunter:'#34d399',assassin:'#e879f9'};
  let k=0,h=0;raidRun={before,dmg,r,iv:0};
  const hit=(col,crit,key)=>{re(B,'hit');if(N){const e=document.createElement('div');e.className='rn'+(crit?' rc':'');e.textContent='-'+fmt(per*(crit?1.6:1));e.style.left=(52+Math.random()*30)+'%';e.style.color=col;N.appendChild(e);setTimeout(()=>e.remove(),900)}
@@ -81,7 +81,7 @@ function defeatTip(){if(Date.now()-lastDefeat<45000)return;if([...document.query
  e.classList.remove('hidden');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add('hidden'),9000)}
 const RES_INFO={gold:['💰 ოქრო','გმირების, ნივთებისა და ცხოველების გასაძლიერებლად.','მონსტრები, ბოსები, offline შემოსავალი, ოქროს პაკეტები.'],
  cry:['💎 კრისტალი','კრისტალების მაღაზია, ვარსკვლავები ⭐, ცხოველები, ბორბალი.','ბოსები (5💎), დავალებები, კოშკი, რეიდი, მიღწევები, კალენდარი.'],
- soul:['🌌 სული','ყოველი სული: +15% ATK/DEF/HP და +10% ოქრო სამუდამოდ.','ახალი ბოსები და კოშკი. ემატება აღორძინებისას.']};
+ soul:['🌌 სული','ყოველი სული: +1.5% ATK/DEF/HP და +1% ოქრო სამუდამოდ.','ახალი ბოსები და კოშკი. ემატება აღორძინებისას.']};
 function resInfo(k){const r=RES_INFO[k];if(!r)return;$('info-title').textContent=r[0];$('info-text').innerHTML=`<div class="text-left space-y-1.5"><div><b class="text-amber-300">რისთვის:</b> ${r[1]}</div><div><b class="text-cyan-300">საიდან:</b> ${r[2]}</div></div>`;$('info').classList.remove('hidden')}
 const WQ=[['kill','მოკალით {n} მონსტრი',2000,50],['boss','დაამარცხეთ {n} ბოსი',60,50],['up','გააძლიერეთ {n}-ჯერ',300,40],['spell','გამოიყენეთ 🔥 დარტყმა {n}-ჯერ',150,40]],WQ_BONUS=100;
 function wkqDay(){const w=weekNo();if(S.wkq.w!==w)S.wkq={w,prog:{},claimed:[],bonus:false};return S.wkq}

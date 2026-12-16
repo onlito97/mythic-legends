@@ -743,8 +743,8 @@
   "bestUpg": "levelHero(4)",
   "bossSouls": 18,
   "champ": 3,
-  "goldMult": 8006042.042,
-  "goldMultNoBoost": 8006042.042,
+  "goldMult": 808601.3605,
+  "goldMultNoBoost": 808601.3605,
   "heroCost": [
    1.142269494e+56,
    2.979178384e+70,
@@ -863,9 +863,9 @@
   "sparks": 0,
   "spellCost": 3.219453513e+110,
   "stats": {
-   "atk": 1.05205737e+157,
-   "def": 5.646958357e+155,
-   "maxHp": 1.411663288e+157,
+   "atk": 1.059065894e+156,
+   "def": 5.68457688e+154,
+   "maxHp": 1.421067411e+156,
    "maxMp": 3.219453513e+111,
    "mpRegen": 4.829180538e+110,
    "mreg": 3.992024006e+90,
@@ -1113,8 +1113,8 @@
   "bestUpg": "buy('storm_bow'",
   "bossSouls": 2,
   "champ": 2,
-  "goldMult": 590.5151367,
-  "goldMultNoBoost": 590.5151367,
+  "goldMult": 71.41113281,
+  "goldMultNoBoost": 71.41113281,
   "heroCost": [
    95316669660000000000,
    1.080362125e+22,
@@ -1233,13 +1233,13 @@
   "sparks": 0,
   "spellCost": 6.762364915e+31,
   "stats": {
-   "atk": 7.938580463e+35,
-   "def": 2.041910393e+35,
-   "maxHp": 1.823040786e+36,
+   "atk": 9.05494334e+34,
+   "def": 2.329054041e+34,
+   "maxHp": 2.079405897e+35,
    "maxMp": 6.762364915e+32,
    "mpRegen": 1.420096163e+32,
    "mreg": 5.016653768e+24,
-   "regen": 1.093830108e+35
+   "regen": 1.247699902e+34
   },
   "talentCost": [
    4,

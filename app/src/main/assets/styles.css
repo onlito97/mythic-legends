@@ -1005,3 +1005,10 @@ body.saver .sc-night,body.saver .sc-amb,body.saver .sc-amb *,body.saver .sc-sky,
 body.saver .sc-amb{display:none}
 #toast.tlow{top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .thb{display:inline-block;vertical-align:middle;background:url(thumbs.webp) no-repeat}
+/* v140: same frames for every item, 4 stages; items with tall art are cropped to the same square */
+.iico.iart2{background-position:50% 28%}
+.iico{cursor:pointer}
+.art-th.st0{border-color:#78716c!important}.art-th.st1{border-color:#c2410c!important}.art-th.st2{border-color:#ca8a04!important}.art-th.st3{border-color:#e11d48!important}
+.art-th.sq{aspect-ratio:1}
+.art-big.iv{width:72%;margin:0 auto;background-size:contain;background-repeat:no-repeat;background-color:#0c0a09}
+.art-big.st3{border-image:linear-gradient(160deg,#fda4af,#9f1239 30%,#e11d48 55%,#881337 80%,#fda4af) 1!important;box-shadow:0 0 26px #f43f5e55,0 10px 30px #000a!important}
