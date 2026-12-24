@@ -1,4 +1,4 @@
-package ge.mythiclegends.idlerpg;
+package ge.phoenixoath.idlerpg;
 
 import android.app.Activity;
 import android.content.Intent;

@@ -15,11 +15,11 @@ def cfg = { String propKey, String envKey -> System.getenv(envKey) ?: keystorePr
 def appVersionCode = (System.getenv('VERSION_CODE') ?: keystoreProps.getProperty('versionCode') ?: '1') as int
 
 android {
-    namespace 'ge.mythiclegends.idlerpg'
+    namespace 'ge.phoenixoath.idlerpg'
     compileSdk 36
 
     defaultConfig {
-        applicationId 'ge.mythiclegends.idlerpg'
+        applicationId 'ge.phoenixoath.idlerpg'
         minSdk 24
         targetSdk 36
         versionCode appVersionCode

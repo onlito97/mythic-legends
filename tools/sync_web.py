@@ -31,7 +31,7 @@ def build_sw():
     for f in files: h.update(f.encode()); h.update(open(os.path.join(ASSETS, f), 'rb').read())
     core = ['./'] + ['./' + f for f in files]
     path = os.path.join(ASSETS, 'sw.js'); s = open(path, encoding='utf-8').read()
-    s = re.sub(r"const CACHE = '[^']*';", f"const CACHE = 'mythic-legends-{h.hexdigest()[:10]}';", s, count=1)
+    s = re.sub(r"const CACHE = '[^']*';", f"const CACHE = 'phoenix-oath-{h.hexdigest()[:10]}';", s, count=1)
     s = re.sub(r"const CORE = \[.*?\];", 'const CORE = ' + repr(core).replace('"', "'") + ';', s, count=1, flags=re.S)
     return path, s
 

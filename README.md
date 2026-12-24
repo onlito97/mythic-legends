@@ -8,7 +8,7 @@ Idle RPG თამაში Android-ისთვის. თამაში ა�
 - **მაღაზიის ტექსტები და ბანერი:** `store/`
 - **კონფიდენციალურობის პოლიტიკა:** `docs/privacy-policy.html` (GitHub Pages).
 
-Package: `ge.mythiclegends.idlerpg` · minSdk 24 · targetSdk 36
+Package: `ge.phoenixoath.idlerpg` · minSdk 24 · targetSdk 36
 
 ## ფაილების სტრუქტურა
 
