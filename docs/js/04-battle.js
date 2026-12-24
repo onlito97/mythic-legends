@@ -1,4 +1,4 @@
-/* Mythic Legends — battle loop: spawn, tick, damage, kills, defeat. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — battle loop: spawn, tick, damage, kills, defeat. Loaded in order by index.html; all files share one global scope. */
 function startBattle(){stageBoss=0;atKills=0;clearTimeout(spT);clearTimeout(deathT);revived=false;dying=false;const s=stats();hp=s.maxHp;mp=s.maxMp;spawn();bars()}
 /* NEW v12: პირველი აღორძინების შემდეგ ერთი დარტყმით მოსაკლავი ტალღები ავტომატურად გამოიტოვება: ოქრო სრულად, ბოსის 💎 20%, 🌌 სული არა (თორემ სულების უსასრულო „ფერმა“ ჩნდებოდა). „🔒 ადგილზე“ რეჟიმში გამორთულია */
 function autoSkip(){if(S.hold||!(S.souls>0||S.lastReb>0||S.realm>0))return 0; // მხოლოდ პირველი აღორძინების შემდეგ (დამწყები ჩვეულებრივ თამაშობს)
@@ -23,7 +23,7 @@ function spawn(){
   mon.ab={heal2:'heal',regen:null,enrage5:'enrage',shield6:'shield',reflect5:'reflect',zap:'zap'}[L[2]];
   if(L[2]==='heal2')mon.healMax=2;if(L[2]==='regen')mon.trait='regen';if(L[2]==='enrage5')mon.enT=5000;if(L[2]==='shield6')mon.shield=6;if(L[2]==='reflect5')mon.refP=.05;mon.base=L[1]}
  if(mon.boss&&stageBoss!==w){const we=Math.min(w,REALM_CAP-1),me=monType(we),h0=monHpAt(we,false);
-  mon={ab:null,abI:null,shield:0,t0:Date.now(),healed:false,heals:0,healMax:1,enT:10000,refP:.03,zapT:Date.now(),raged:false,esc:true,name:'🗡️ '+me[0]+' · '+(LANG==='en'?'escort':'ამალა'),icon:me[1],max:h0,hp:h0,atk:monAtkAt(we,false),bounty:Math.min(1e300,Math.round(bounty(we)*.4)),boss:false,trait:me[5],tl:me[6],td:me[7],n:0,base:me[0],hN:hordeN(w,true)}}
+  mon={ab:null,abI:null,shield:0,t0:Date.now(),healed:false,heals:0,healMax:1,enT:10000,refP:.03,zapT:Date.now(),raged:false,esc:true,name:'🗡️ '+me[0]+' · '+(LANG!=='ka'?'escort':'ამალა'),icon:me[1],max:h0,hp:h0,atk:monAtkAt(we,false),bounty:Math.min(1e300,Math.round(bounty(we)*.4)),boss:false,trait:me[5],tl:me[6],td:me[7],n:0,base:me[0],hN:hordeN(w,true)}}
  {mon.rk=revKey(w,mon.esc);const f=revMul(mon.rk);if(f>1){mon.max=mon.hp=Math.min(1e300,mon.max*f);mon.atk=Math.min(1e300,mon.atk*f);mon.bounty=Math.min(1e300,mon.bounty*f);mon.name+=` · ⟳+${Math.round((f-1)*100)}%`}}
  if(weakKills>0){mon.max=mon.hp=Math.max(1,mon.max*weakF);mon.atk*=Math.max(.3,weakF)}
  $('mon-box').style.opacity=1;drawMon();sceneSpawn();log(`⚔️ ${mon.name}!`)}

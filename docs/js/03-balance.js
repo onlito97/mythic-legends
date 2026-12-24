@@ -1,4 +1,4 @@
-/* Mythic Legends — balance formulas: monster HP/ATK, gold, souls, team stats. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — balance formulas: monster HP/ATK, gold, souls, team stats. Loaded in order by index.html; all files share one global scope. */
 /* FIX: ოქრო ყოველ ტალღაზე იზრდება. ადრე ბოსი ×3.5-ს და ხარბი ×1.5-ს იძლეოდა, ამიტომ შემდეგ ტალღაზე ოქრო კლებულობდა.
    ახლა: ბაზა ×1.31 ყოველ ტალღაზე, ხარბი +25%, ბოსი +25% (ბოსის მთავარი ჯილდო კრისტალებია). ყველა შემთხვევაში შემდეგი ტალღა მეტს იძლევა. */
 const GOLD_BASE=20,GOLD_GROW=1.31,SOUL_PCT=1.5,SOUL_GOLD=1,REB_MIN=25,SOUL_EXP=1,HARD_W=30,HARD_HP=1.045,HARD_ATK=1.035;

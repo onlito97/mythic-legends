@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0c1525">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Mythic Legends</title>
+<title>Phoenix Oath</title>
 <link rel="stylesheet" href="styles.css">
 
 
@@ -14,7 +14,7 @@
 </head>
 <body class="flex flex-col overflow-hidden text-slate-100">
 <div id="splash" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-500">
-<div class="text-6xl mb-3 animate-bounce">⚔️</div><h1 class="text-2xl font-black text-amber-400">მითიური ლეგენდები</h1>
+<div class="text-6xl mb-3 animate-bounce">⚔️</div><h1 class="text-2xl font-black text-amber-400">ფენიქსის ფიცი</h1>
 </div>
 
 <div class="flex-1 flex flex-col max-w-md mx-auto w-full relative overflow-hidden border-x border-slate-800/50">
@@ -105,6 +105,7 @@
 <div id="avatars" class="flex gap-1.5 overflow-x-auto sb"></div>
 <div id="daily-entry"></div>
 <button id="ad-privacy" onclick="AndroidAds.openPrivacy()" class="hidden btn btn2 w-full">🔒 რეკლამის კონფიდენციალურობის პარამეტრები</button>
+<a id="privacy-link" href="https://onlito97.github.io/mythic-legends/privacy-policy.html" target="_blank" rel="noopener" class="block text-center text-[10px] text-slate-400 underline py-1">🔒 კონფიდენციალურობის პოლიტიკა</a>
 </div>
 <div class="card !border-purple-500/30 space-y-2"><div class="flex justify-between"><h3 class="font-black text-xs text-purple-400">🔮 აღორძინება</h3><span id="reb-min" class="text-[9px] bg-purple-500/20 text-purple-300 px-2 rounded font-mono"></span></div>
 <p class="text-[10px] text-slate-400">👑 ბოსები და 🏰 კოშკი 🌌 სულებს აგროვებენ, რომლებიც აღორძინებისას დაგემატებათ (თითოეული: +1.5% ATK/DEF/HP და +1% ოქრო). გაქრება ნივთები და დონეები.</p>
@@ -181,6 +182,7 @@
 <script src="js/10-scene-fx.js"></script>
 <script src="js/11-wheel-audio-tutorial.js"></script>
 <script src="js/12-i18n.js"></script>
+<script src="js/12b-i18n-x.js"></script>
 <script src="js/13-init.js"></script>
 </body>
 </html>

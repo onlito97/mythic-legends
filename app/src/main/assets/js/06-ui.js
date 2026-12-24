@@ -1,4 +1,4 @@
-/* Mythic Legends — header, tabs, render functions, daily reward, popups, ads, save code, offline income, toasts. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — header, tabs, render functions, daily reward, popups, ads, save code, offline income, toasts. Loaded in order by index.html; all files share one global scope. */
 function toggleCompact(){var on=!document.body.classList.contains('cmp');document.body.classList.toggle('cmp',on);try{localStorage.setItem('ml_cmp',on?'1':'0')}catch(e){}}
 try{if(localStorage.getItem('ml_cmp')!=='0')document.body.classList.add('cmp')}catch(e){document.body.classList.add('cmp')}
 function head(){
@@ -19,7 +19,7 @@ function heroUI(){
  $('pet-badge').textContent=solo&&p&&S.pets.includes(p.id)?p.icon:'🐾';$('pet-badge').classList.toggle('hidden',!solo);$('spell-btn').textContent='🔥 დარტყმა (-'+fmt(spellCost())+' MP)';bars()}
 function renderHeroes(){
  const TM=team(),hOrd=h=>TM.includes(h.id)?0:S.unlocked.includes(h.id)?1:2; // v126: the fighting hero(es) on top, then unlocked, then locked
- $('heroes').innerHTML=[...HEROES].sort((a,b)=>hOrd(a)-hOrd(b)||a.id-b.id).map(h=>{const u=S.unlocked.includes(h.id),act=TM.includes(h.id),L=u?(S.levels[h.id]||1):1,ri=SAGA_LEAD.indexOf(h.key),en=LANG==='en',rl=ri>=0?REALMS[ri][1]+' '+realmName(ri):'';
+ $('heroes').innerHTML=[...HEROES].sort((a,b)=>hOrd(a)-hOrd(b)||a.id-b.id).map(h=>{const u=S.unlocked.includes(h.id),act=TM.includes(h.id),L=u?(S.levels[h.id]||1):1,ri=SAGA_LEAD.indexOf(h.key),en=LANG!=='ka',rl=ri>=0?REALMS[ri][1]+' '+realmName(ri):'';
  return `<div class="card flex items-center justify-between ${act?'!border-amber-500':'opacity-80'}"><div class="flex items-center gap-3">${heroThumb(h)}
  <div><h3 class="font-bold text-xs">${h.name} ${u?`<span class="text-amber-400 font-mono">Lv.${L}</span>`:''}</h3>${elChip(h)}<p class="text-[9px] text-slate-400 max-w-[150px]">${h.desc}</p><p class="text-[9px] font-mono text-amber-300">${u?'':`Lv.${L}: `}❤️${fmt(hs(h,L,'hp'))} ⚔️${fmt(hs(h,L,'atk'))} 🛡️${fmt(hs(h,L,'def'))}</p>${(()=>{const p=petOf(h.id);if(!u||!p||!S.pets.includes(p.id))return '';const pl=S.petLv[p.id]||1;const ps=petStats(p,pl);return `<p class="text-[9px] font-mono text-purple-300">${p.icon} +❤️${fmt(ps.hp)} +⚔️${fmt(ps.atk)} +🛡️${fmt(ps.def)}</p>`})()}<p class="text-[9px] font-mono text-slate-400">🔷${fmt(hs(h,L,'mp'))} 💚${fmt(hs(h,L,'regen'))}/წმ 🔹${fmt(hs(h,L,'mreg'))}/წმ</p></div></div>
  ${act?`<div class="flex flex-col gap-1"><span class="text-[10px] text-emerald-400 font-bold text-center">⚔️ ${en?'In the team':'იბრძვის'}</span>${h.id===leadId()?`<span class="text-[9px] text-amber-300 text-center">🎖️ ${en?'Rank':'წოდება'} ${heroRank()} · ×${fmt(rankMul())}</span>`:''}${planBtn(heroPlan(h.id),`levelHero(${h.id})`)}</div>`
@@ -35,7 +35,7 @@ function renderShop(){
  const key=HEROES[S.hero].key;
  $('shop').innerHTML='<div class="card !p-2">'+mulBar()+'</div>'+SLOTS.map(sl=>`<div class="text-[10px] font-bold text-slate-400 pt-1">${sl[1]} ${sl[2]}</div>`+ITEMS.filter(i=>i.slot===sl[0]).sort((a,b)=>((b.cls===key)-(a.cls===key))||((b.cls==='all')-(a.cls==='all'))).map(it=>{const L=S.inv[it.id]||0,ok=it.cls==='all'||it.cls===key; /* v126: the hero's own items first */
  return `<div class="card flex items-center justify-between ${ok?'!border-amber-500/40':''}"><div class="flex items-center gap-3"><div class="w-12 h-12 bg-slate-950 rounded-xl flex items-center justify-center ibg r${rarIdx(it)}">${itemIco(it,42)}</div>
- <div><h4 class="font-bold text-xs ${RAR[rarIdx(it)][1]}">${it.name}${starStr(it.id)}</h4><div class="text-[8px] ${RAR[rarIdx(it)][1]}">${RAR[rarIdx(it)][0]} · ${clsIco(it.cls,14)} ${CLS[it.cls]}${ok&&it.cls!=='all'?(LANG==='en'?' · ✨ Your hero':' · ✨ შენი გმირის'):''}</div><div class="text-[9px] text-slate-300 font-mono">${L>=it.max?`Lv.${L}: ${istat(it,L,true)}`:`${L?`Lv.${L+1}: `:''}${istat(it,L+1,true)}`}</div><div class="text-[8px] text-slate-500">📈 ვითარდება გმირივით, დონის ლიმიტი არ აქვს · ⭐ ${starOf(it.id)>=STAR_MAX?"MAX":`Lv.${starReq(it.id)}-ზე`}</div></div></div>
+ <div><h4 class="font-bold text-xs ${RAR[rarIdx(it)][1]}">${it.name}${starStr(it.id)}</h4><div class="text-[8px] ${RAR[rarIdx(it)][1]}">${RAR[rarIdx(it)][0]} · ${clsIco(it.cls,14)} ${CLS[it.cls]}${ok&&it.cls!=='all'?(LANG!=='ka'?' · ✨ Your hero':' · ✨ შენი გმირის'):''}</div><div class="text-[9px] text-slate-300 font-mono">${L>=it.max?`Lv.${L}: ${istat(it,L,true)}`:`${L?`Lv.${L+1}: `:''}${istat(it,L+1,true)}`}</div><div class="text-[8px] text-slate-500">📈 ვითარდება გმირივით, დონის ლიმიტი არ აქვს · ⭐ ${starOf(it.id)>=STAR_MAX?"MAX":`Lv.${starReq(it.id)}-ზე`}</div></div></div>
  ${buyBtn(it)}</div>`}).join('')).join('');
  const keys=Object.keys(S.inv);$('inv-count').textContent=keys.length;
  const st=heroStats(S.hero);$('inv-stats').innerHTML=`${hIco(S.hero,20)} ⚔️ ${fmt(st.atk)}  🛡️ ${fmt(st.def)}  ❤️ ${fmt(st.maxHp)}  🔷 ${fmt(st.maxMp)}`;
@@ -80,7 +80,7 @@ function renderSlot(){
 function renderProfile(){
  bestBoxUI();
  try{$('ad-privacy').classList.toggle('hidden',!(hasAds()&&AndroidAds.privacyRequired&&AndroidAds.privacyRequired()))}catch(e){}
- $('p-high').textContent=S.highestWave;$('p-kills').textContent=fmt(S.kills);$('p-av').innerHTML=avHtml(S.avatar,52);$('p-name').value=(S.username==='მებრძოლი'&&typeof LANG!=='undefined'&&LANG==='en')?'Warrior':S.username;
+ $('p-high').textContent=S.highestWave;$('p-kills').textContent=fmt(S.kills);$('p-av').innerHTML=avHtml(S.avatar,52);$('p-name').value=(S.username==='მებრძოლი'&&typeof LANG!=='undefined'&&LANG!=='ka')?((typeof I18N_X!=='undefined'&&I18N_X[LANG]&&I18N_X[LANG].E.Warrior)||'Warrior'):S.username;
   $('avatars').innerHTML=[...AVATARS,...AV_EXTRA.map(x=>x[0])].map(a=>{const own=avOwned(a),ex=AV_EXTRA.find(x=>x[0]===a);return `<button onclick="${own?`setAvatar('${a}')`:`toast('🔒 ${ex?ex[1]:''}')`}" class="relative w-9 h-9 bg-slate-950 border ${S.avatar===a?'border-amber-500':ex&&own?'border-purple-500/60':'border-slate-800'} rounded-xl text-lg shrink-0 overflow-hidden flex items-center justify-center ${own?'':'opacity-40'}">${avHtml(a,34)}${own?'':'<span class="absolute -bottom-1 -right-1 text-[9px]">🔒</span>'}</button>`}).join('');
  const cl=S.achClaimed||[];
  $('achs').innerHTML=ACHS.map(a=>{const done=a[2](S),got=cl.includes(a[0]);
@@ -247,7 +247,7 @@ function offlineReward(sec){
  /* v135: the team keeps fighting while you are away: about one monster every 20 s, counted in kills too */
  const kills=Math.floor(sec/20);S.kills+=kills;
  S.gold+=g;S.offPend=sec>=1800?g:0;log(`💤 არყოფნისას: +${fmt(g)}💰`);save();if(quiet){toast(`💤 +${fmt(g)}💰`);return}
- const en=LANG==='en',h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),cap=offCap(),pct=Math.min(100,sec/cap*100),full=sec>=cap;
+ const en=LANG!=='ka',h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),cap=offCap(),pct=Math.min(100,sec/cap*100),full=sec>=cap;
  const tm=en?`${h?h+'h ':''}${m}m`:`${h?h+' სთ ':''}${m} წთ`;
  $('info-title').textContent=en?'💤 Welcome back!':'💤 კეთილი დაბრუნება!';
  let heroes='';try{heroes=team().slice(0,5).map(id=>`<span class="off-h">${hIco(id,34)}</span>`).join('')}catch(e){}

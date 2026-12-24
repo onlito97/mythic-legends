@@ -1,4 +1,4 @@
-/* Mythic Legends — wheel of fortune, audio, tutorial and prologue, stats board. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — wheel of fortune, audio, tutorial and prologue, stats board. Loaded in order by index.html; all files share one global scope. */
 /* Wheel */
 function initWheel(){
  let s='<svg viewBox="0 0 100 100" class="w-full h-full rounded-full border-4 border-amber-400">';
@@ -132,7 +132,7 @@ function toggleBGM(){bgmOn=!bgmOn;if(bgmOn&&musVol<=0)musVol=.6;audioUI();resume
 /* v134: settings window: music and effects volume, vibration, damage numbers, graphics */
 /* v136: sliders change their value in place (redrawing the window while dragging made them jump and stop).
    Music: 0% turns the music off, anything above turns it on, exactly like the main volume slider and mute. */
-function setSync(){const en=LANG==='en';[['set-vol',vol],['set-mus',musVol],['set-sfx',sfxVol]].forEach(([id,v])=>{const e=$(id);if(!e)return;const p=Math.round(v*100);if(document.activeElement!==e)e.value=p;const l=e.nextElementSibling;if(l)l.textContent=p+'%'});
+function setSync(){const en=LANG!=='ka';[['set-vol',vol],['set-mus',musVol],['set-sfx',sfxVol]].forEach(([id,v])=>{const e=$(id);if(!e)return;const p=Math.round(v*100);if(document.activeElement!==e)e.value=p;const l=e.nextElementSibling;if(l)l.textContent=p+'%'});
  const n=$('set-mname');if(n){const T=MUS[((S.realm%MUS.length)+MUS.length)%MUS.length];n.textContent='🎼 '+T.name[en?0:1]+(bgmOn&&!muted?'':(en?' · off':' · გამორთულია'))}}
 function setMus(v){musVol=v/100;if(musVol>0&&!bgmOn)toggleBGM();else if(musVol<=0&&bgmOn)toggleBGM();else{audioUI();saveSettings()}}
 function setSfx(v,end){sfxVol=v/100;setSync();saveSettings();if(end)snd('hit')}
@@ -141,28 +141,28 @@ function toggleDmg(){dmgOn=!dmgOn;dmgUI();saveSettings();renderSettings()}
 function dmgUI(){document.body.classList.toggle('nodmg',!dmgOn)}
 /* v135: 🔋 battery saver: light graphics, no background animations or blur, fewer monsters on screen, slower autosave.
    It turns on by itself when the battery drops below 20% (and off again when charging), unless the player set it. */
-function toggleSaver(){saverOn=!saverOn;saverAuto=false;fxUI();saveSettings();renderSettings();toast(saverOn?(LANG==='en'?'🔋 Battery saver on':'🔋 დაზოგვის რეჟიმი ჩაირთო'):(LANG==='en'?'🔋 Battery saver off':'🔋 დაზოგვის რეჟიმი გამოირთო'))}
+function toggleSaver(){saverOn=!saverOn;saverAuto=false;fxUI();saveSettings();renderSettings();toast(saverOn?(LANG!=='ka'?'🔋 Battery saver on':'🔋 დაზოგვის რეჟიმი ჩაირთო'):(LANG!=='ka'?'🔋 Battery saver off':'🔋 დაზოგვის რეჟიმი გამოირთო'))}
 function saverWatch(){try{if(!navigator.getBattery)return;navigator.getBattery().then(b=>{const chk=()=>{const low=!b.charging&&b.level<=.2;
- if(low&&!saverOn){saverOn=true;saverAuto=true;fxUI();toast(LANG==='en'?'🔋 Low battery: battery saver turned on':'🔋 ბატარეა დაბალია: ჩაირთო დაზოგვის რეჟიმი')}
+ if(low&&!saverOn){saverOn=true;saverAuto=true;fxUI();toast(LANG!=='ka'?'🔋 Low battery: battery saver turned on':'🔋 ბატარეა დაბალია: ჩაირთო დაზოგვის რეჟიმი')}
  else if(saverAuto&&(b.charging||b.level>.25)){saverOn=false;saverAuto=false;fxUI()}};chk();b.addEventListener('levelchange',chk);b.addEventListener('chargingchange',chk)}).catch(()=>{})}catch(e){}}
 /* v142: 📦 how much the game keeps on the phone, and a clean button. The save game is never removed.
    In the Android app the numbers come from the app (AndroidApp bridge); in a browser from the browser's storage estimate. */
 const mb=b=>b>=1048576?(b/1048576).toFixed(b>=104857600?0:1)+' MB':Math.max(0,Math.round(b/1024))+' KB';
 async function storageInfo(){try{if(window.AndroidApp&&AndroidApp.storage){const j=JSON.parse(AndroidApp.storage());return {total:j.total,temp:j.temp}}
  if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();return {total:e.usage||0,temp:Math.max(0,(e.usage||0)-200*1024)}}}catch(e){}return null}
-async function storageUI(){const el=$('set-store');if(!el)return;const i=await storageInfo(),en=LANG==='en';
+async function storageUI(){const el=$('set-store');if(!el)return;const i=await storageInfo(),en=LANG!=='ka';
  el.innerHTML=i?(en?`<b class="text-amber-300">${mb(i.total)}</b><br>temporary ${mb(i.temp)}`:`<b class="text-amber-300">${mb(i.total)}</b><br>დროებითი ${mb(i.temp)}`):(en?'not available':'ვერ განისაზღვრა')}
-async function cleanStorage(){const en=LANG==='en';try{save()}catch(e){}
+async function cleanStorage(){const en=LANG!=='ka';try{save()}catch(e){}
  if(window.AndroidApp&&AndroidApp.clean){AndroidApp.clean();return}
  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
  onStorageCleaned()}
-function onStorageCleaned(){toast(LANG==='en'?'🧹 Temporary files removed (your progress is safe)':'🧹 დროებითი ფაილები წაიშალა (პროგრესი შენახულია)');setTimeout(storageUI,300)}
+function onStorageCleaned(){toast(LANG!=='ka'?'🧹 Temporary files removed (your progress is safe)':'🧹 დროებითი ფაილები წაიშალა (პროგრესი შენახულია)');setTimeout(storageUI,300)}
 function openSettings(){renderSettings();storageUI();$('set-modal').classList.remove('hidden')}
-function renderSettings(){const b=$('set-body');if(!b)return;const en=LANG==='en',T=MUS[((S.realm%MUS.length)+MUS.length)%MUS.length];
+function renderSettings(){const b=$('set-body');if(!b)return;const en=LANG!=='ka',T=MUS[((S.realm%MUS.length)+MUS.length)%MUS.length];
  const row=(ic,lbl,inner)=>`<div class="flex items-center gap-2 bg-slate-950/60 rounded-lg px-2 py-1.5 border border-slate-800"><span class="w-5 text-center">${ic}</span><span class="text-[11px] font-bold text-slate-200 w-24 shrink-0">${lbl}</span>${inner}</div>`;
  const sl=(id,v,fn)=>`<input id="${id}" type="range" min="0" max="100" value="${Math.round(v*100)}" oninput="${fn}(this.value)" onchange="${fn}(this.value,1)" class="flex-1 min-w-0 accent-amber-500 h-1"><span class="font-mono text-amber-400 text-[10px] w-8 text-right">${Math.round(v*100)}%</span>`;
  const tg=(on,fn)=>`<button onclick="${fn}()" class="set-tg${on?' on':''}">${on?(en?'ON':'ჩართ.'):(en?'OFF':'გამორთ.')}</button>`;
- $('set-title').textContent='⚙️ '+(en?'Settings':'პარამეტრები');b.innerHTML=row('🔊',en?'Master':'საერთო ხმა',sl('set-vol',vol,'setVol'))+
+ $('set-title').textContent='⚙️ '+(en?'Settings':'პარამეტრები');b.innerHTML=`<div class="flex items-center gap-1 bg-slate-950/60 rounded-lg px-2 py-1.5 border border-slate-800"><span class="w-5 text-center">🌐</span><div class="flex flex-wrap gap-1 flex-1">${LANGS.map(l=>`<button data-notr onclick="setLang('${l}')" class="set-tg${LANG===l?' on':''}" style="min-width:0;padding:3px 8px;margin:0">${LANG_N[l]}</button>`).join('')}</div></div>`+row('🔊',en?'Master':'საერთო ხმა',sl('set-vol',vol,'setVol'))+
   row('🎵',en?'Music':'მუსიკა',sl('set-mus',musVol,'setMus'))+
   `<div id="set-mname" class="text-[10px] text-purple-300 pl-8 -mt-1"></div>`+
   row('⚔️',en?'Effects':'ეფექტები',sl('set-sfx',sfxVol,'setSfx'))+
@@ -181,7 +181,7 @@ function closeTut(){$('tut').classList.add('hidden');if(!S.tut){S.tut=1;if(S.kil
 /* v84: პროლოგი — ახალი მოთამაშის პირველი 20 წამი (ინახება ცალკე, შენახვის ფორმატს არ ეხება) */
 function proSlides(){const sg=(typeof SAGA!=='undefined'&&SAGA[0]&&SAGA[0][0])||null;
  return [
-  {t:L2(['მითიური ლეგენდები','Mythic Legends']),x:L2(['ძველი მაგიური ენერგია დაიმსხვრა. მშვიდ ველებზე მონსტრები გამოჩნდნენ.','The ancient magic has shattered. Monsters have appeared on the quiet fields.'])},
+  {t:L2(['ფენიქსის ფიცი','Phoenix Oath']),x:L2(['ძველი მაგიური ენერგია დაიმსხვრა. მშვიდ ველებზე მონსტრები გამოჩნდნენ.','The ancient magic has shattered. Monsters have appeared on the quiet fields.'])},
   {who:true,x:sg?L2([sg[1],sg[2]]):''},
   {x:L2(['ექვსი სამყარო. ასობით მონსტრი. ერთი გმირი, ვინც ყველაფერს შეცვლის — შენ.','Six realms. Hundreds of monsters. One hero who will change everything — you.']),go:true}]}
 function playPrologue(done){let i=0;const sl=proSlides();let el=document.getElementById('pro');if(el)el.remove();

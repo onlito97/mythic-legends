@@ -1,10 +1,11 @@
-# მითიური ლეგენდები — Android
+# ფენიქსის ფიცი — Android
 
 Idle RPG თამაში Android-ისთვის. თამაში არის HTML/JS (`app/src/main/assets/`), ხოლო `MainActivity.java` მას WebView-ში აჩვენებს (ინტერნეტის გარეშე).
 
 - **აწყობა:** GitHub → Actions → „Build Android app“ → Run workflow. ჯერ ეშვება ტესტები, შემდეგ აწყობა. მზა `.aab` და `.apk` ჩანს Artifacts-ში.
 - **ხელმოწერა:** საჭიროა 4 GitHub Secret: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 - **ვერსია:** versionCode = Actions-ის build-ის ნომერი, ავტომატურად იზრდება.
+- **მაღაზიის ტექსტები და ბანერი:** `store/`
 - **კონფიდენციალურობის პოლიტიკა:** `docs/privacy-policy.html` (GitHub Pages).
 
 Package: `ge.mythiclegends.idlerpg` · minSdk 24 · targetSdk 36

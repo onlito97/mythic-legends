@@ -1,4 +1,4 @@
-/* Mythic Legends — animated battle scene, hordes, bestiary, artwork, sprites. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — animated battle scene, hordes, bestiary, artwork, sprites. Loaded in order by index.html; all files share one global scope. */
 /* ===== v17: ანიმირებული ბრძოლის სცენა: გმირები ცალ-ცალკე, მონსტრი, გარემო სამყაროს მიხედვით ===== */
 const SCENES=[
  {sky:'linear-gradient(#3b82f6,#93c5fd 55%,#fde68a)',gr:'linear-gradient(#4d7c0f,#1a2e05)',deco:[['☁️',8,12,22,'drift'],['☁️',55,22,16,'drift'],['⛰️',30,80,52,''],['⛰️',46,58,74,''],['🌳',-2,90,42,'sway'],['🌳',63,98,34,'sway'],['🌾',57,124,16,'sway'],['🌼',68,131,13,'']],p:null},
@@ -20,10 +20,10 @@ function sceneTeam(force){if(!$('sc-team'))return;const tm=team(),sig=tm.join(',
  if(sig===scTeamSig&&!force)return;scTeamSig=sig;const n=tm.length;$('sc-team').classList.toggle('solo',n===1);
  const LD=tm[0],fm=teamOrder(tm);
  $('sc-team').innerHTML=fm.map((h,i)=>{const p=petOf(h),pet=h===LD?'<span class="crown">👑</span>':'';
-  const x=(n>4?0:4)+i*(n>4?19.5:n>3?21:n>2?26:32),y=(n>4?24:26)+(i%2)*(n>4?22:16);const pz=pzHtml(h,n>3?74:n>2?84:n>1?94:0),an=pz?'':anHtml(h,n>4?60:80),rg=!pz&&!an&&heroSprKey(h);return `<div class="sc-hero${pz?' pzh':rg?' rg':''}" data-h="${h}" style="left:${x}%;bottom:${y}px;z-index:${10-i%2}"><span class="av" style="animation-delay:-${i*.4}s">${pz||an||(rg?heroRig(h):spr(HEROES[h].avatar))}</span>${pet}<div class="sh"></div></div>`}).join('');
+  const x=(n>4?3.5:4)+i*(n>4?18.6:n>3?21:n>2?26:32),y=(n>4?24:26)+(i%2)*(n>4?22:16);const pz=pzHtml(h,n>3?74:n>2?84:n>1?94:0),an=pz?'':anHtml(h,n>4?60:80),rg=!pz&&!an&&heroSprKey(h);return `<div class="sc-hero${pz?' pzh':rg?' rg':''}" data-h="${h}" style="left:${x}%;bottom:${y}px;z-index:${10-i%2}"><span class="av" style="animation-delay:-${i*.4}s">${pz||an||(rg?heroRig(h):spr(HEROES[h].avatar))}</span>${pet}<div class="sh"></div></div>`}).join('');
  {const pets=fm.map((h,i)=>[h,i]).filter(([h])=>{const p=petOf(h);return p&&S.pets.includes(p.id)});
   $('sc-team').insertAdjacentHTML('beforeend',pets.map(([h,i],j)=>{const p=petOf(h),fly=/eagle|raven/.test(p.id),ev=isEvo(p.id),hh=(fly?40:46)+(ev?6:0); // v120: pets fight beside the hero again: walkers between hero and monster, birds above the hero
-   const pz=petzHtml(p,fly,ev,n>1?(fly?44:42):0),hx=(n>4?0:4)+i*(n>4?19.5:n>3?21:n>2?26:32),hy=(n>4?24:26)+(i%2)*(n>4?22:16),L=n>1?(fly?hx+6:hx+13):(fly?38:64),B=n>1?(fly?hy+96:Math.max(6,hy-14)):(fly?140:22);return `<div class="sc-pet ${fly?'fly':'gnd'}${ev?' evo':''}${pz?' pzp':''}${pz&&p.id==='pet_dragon'?' pfire':''}" data-p="${p.id}" data-h="${h}" style="left:${L}%;bottom:${B}px;z-index:${12-i%2}">${pz||(petSprKey(p)?spi(petSprKey(p),hh,'',Math.round(hh*1.6)):spr(p.icon))}</div>`}).join(''))}
+   const pz=petzHtml(p,fly,ev,n>1?(fly?44:42):0),hx=(n>4?3.5:4)+i*(n>4?18.6:n>3?21:n>2?26:32),hy=(n>4?24:26)+(i%2)*(n>4?22:16),L=n>1?(fly?hx+6:hx+13):(fly?38:64),B=n>1?(fly?hy+96:Math.max(6,hy-14)):(fly?140:22);return `<div class="sc-pet ${fly?'fly':'gnd'}${ev?' evo':''}${pz?' pzp':''}${pz&&p.id==='pet_dragon'?' pfire':''}" data-p="${p.id}" data-h="${h}" style="left:${L}%;bottom:${B}px;z-index:${12-i%2}">${pz||(petSprKey(p)?spi(petSprKey(p),hh,'',Math.round(hh*1.6)):spr(p.icon))}</div>`}).join(''))}
  $('sc-team').classList.remove('down')}
 function scenePos(el){const sc=$('scene').getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.left-sc.left+r.width/2,y:r.top-sc.top+r.height/3}}
 function sceneFx(cls,txt,x,y,color,ms){const fx=$('sc-fx');if(/^(banner|combo|rise2|coin|spark|fx-ring|fx-burst|fx-arc|fx-swing|fx-claw)/.test(cls))return null;if(!fx||fx.childElementCount>18)return null;if(cls==='banner')fx.querySelectorAll('.banner').forEach(x=>x.remove());const e=document.createElement('div');e.className=cls;e.textContent=txt;if(cls!=='banner'&&cls!=='combo'){e.style.left=x+'px';e.style.top=y+'px'}if(color)e.style.color=color;fx.appendChild(e);setTimeout(()=>e.remove(),ms||900);return e}
@@ -85,7 +85,7 @@ function hordeRender(){const h=$('sc-horde');if(!h)return;h.innerHTML='';$('sc-m
  const N=hordeN(S.wave,!!mon.esc);mon._hN=N;$('sc-mon').classList.add('horde');mon._hK=N;const k=monSprKey(mon.base);
  h.innerHTML=Array.from({length:0},(_,i)=>{const [r,b,sc]=HPOS[i];return `<div class="hm" style="right:${r}%;bottom:${b}px;--hs:${sc};--hd:${(i*.11).toFixed(2)}s;z-index:${9-i}"><div class="hmh"><div></div></div>${rig(k,70,120)}</div>`}).join('');
  clearTimeout(h._in);h._in=setTimeout(()=>h.querySelectorAll('.hm').forEach(e=>e.classList.add('in')),1500);hordeCount()}
-function hordeCount(){const w=$('sc-wave');if(w&&mon&&mon._hN)w.textContent=`${realmIcon()} ${LANG==='en'?'Wave':'ტალღა'} ${S.wave} · 👹 ${mon._hK}/${mon._hN}${mon.esc?' → 👑':''}`}
+function hordeCount(){const w=$('sc-wave');if(w&&mon&&mon._hN)w.textContent=`${realmIcon()} ${LANG!=='ka'?'Wave':'ტალღა'} ${S.wave} · 👹 ${mon._hK}/${mon._hN}${mon.esc?' → 👑':''}`}
 function hordeUpd(){if(!mon||!mon._hN)return;const f=Math.max(0,mon.hp/mon.max)*mon._hN,k=Math.max(1,Math.ceil(f-1e-9));
  const seg=Math.max(0,Math.min(1,f-(k-1)));const bar=$('sc-mhp');if(bar)bar.style.width=(seg*100)+'%';
  let d=0;while(mon._hK>k){mon._hK--;setTimeout(hordeKill,d);d+=140}hordeCount()}

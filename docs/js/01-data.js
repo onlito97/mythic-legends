@@ -1,4 +1,4 @@
-/* Mythic Legends — game data: heroes, pets, monsters, items, sets, realms, talents, relics, events, icons, achievements. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — game data: heroes, pets, monsters, items, sets, realms, talents, relics, events, icons, achievements. Loaded in order by index.html; all files share one global scope. */
 /* v123: base HP/ATK/DEF/regen of every hero cut ×10 (the game was far too easy: 7 realms in 4 days); v126: all heroes but the knight cut ×10 again; v129: all heroes (and so their pets) ÷3 */
 const HEROES=[
 {id:0,key:'knight',name:'ფენიქსის რაინდი',avatar:'🧙‍♂️',hp:266.67,atk:32,def:21.33,mp:800,regen:0.53,mreg:12,gr:0.125,cm:1,cg:1.1485,spell:2.5,gold:0,cry:0,req:1,desc:'ბალანსირებული მებრძოლი, სწრაფად ვითარდება.'},
@@ -107,7 +107,7 @@ const HERO_EL={knight:'fire',oracle:'light',guardian:'earth',hunter:'storm',assa
 const REALM_WEAK=['fire','storm','earth','light','shadow','storm'],EL_BONUS=1.5;
 const realmWeak=r=>REALM_WEAK[(((r==null?S.realm:r)%6)+6)%6];
 const elMul=id=>HERO_EL[HEROES[id].key]===realmWeak()?EL_BONUS:1;
-const elChip=h=>{const e=HERO_EL[h.key];if(!e)return '';const ld=h.key===sagaLead()?`<span class="inline-block px-1 rounded text-[9px] bg-amber-600/40 text-amber-100 mr-1">👑 ${LANG==='en'?'Realm hero':'სამყაროს გმირი'}</span>`:'';const w=e===realmWeak();return ld+`<span class="inline-block px-1 rounded text-[9px] ${w?'bg-emerald-600/40 text-emerald-200':'bg-slate-800 text-slate-300'}">${EL[e][0]} ${EL[e][1]}${w?' · +50%':''}</span>`};
+const elChip=h=>{const e=HERO_EL[h.key];if(!e)return '';const ld=h.key===sagaLead()?`<span class="inline-block px-1 rounded text-[9px] bg-amber-600/40 text-amber-100 mr-1">👑 ${LANG!=='ka'?'Realm hero':'სამყაროს გმირი'}</span>`:'';const w=e===realmWeak();return ld+`<span class="inline-block px-1 rounded text-[9px] ${w?'bg-emerald-600/40 text-emerald-200':'bg-slate-800 text-slate-300'}">${EL[e][0]} ${EL[e][1]}${w?' · +50%':''}</span>`};
 function renderWeak(){const el=$('arena-weak');if(!el)return;const w=realmWeak(),hs=HEROES.filter(h=>HERO_EL[h.key]===w);
  el.innerHTML=`<span>🎯 სისუსტე:</span> <span>${EL[w][0]} ${EL[w][1]}</span> <span class="text-emerald-300">→ ${hs.map(h=>h.name).join(', ')} +50%</span>`}
 /* ===== NEW v13: შეუზღუდავი თამაში ===== */

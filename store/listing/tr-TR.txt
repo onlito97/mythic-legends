@@ -1,0 +1,37 @@
+﻿===== APP NAME (max 30) =====
+Phoenix Oath: Idle RPG
+
+===== SHORT DESCRIPTION (max 80) =====
+Kahramanların kendi savaşır. Takımını kur, bossları yen, altı diyarı fethet.
+
+===== FULL DESCRIPTION (max 4000) =====
+Kadim büyü parçalandı ve sessiz ovalarda canavarlar belirdi. Genç bir demirci tek bir yemin etti: altı diyara da ışığı geri getirmek.
+
+Phoenix Oath, kendi temponda oynadığın bir idle RPG. Kahramanların kendi başına savaşır; kimi güçlendireceğine, ne giyeceklerine ve bir sonraki bossa ne zaman meydan okuyacağına sen karar verirsin.
+
+⚔️ Beş kahraman, tek takım
+Anka Şövalyesi, Astral Kâhin, Yeraltı Muhafızı, Fırtına Avcısı ve Gölge Suikastçı yan yana savaşır. Her birinin kendi yeteneği ve üç görünümü var: güçlendikçe görünüşleri de değişir.
+
+🐾 Sadık yoldaşlar
+Her kahramanın bir evcil hayvanı var: şahin, kurt, ejderha, panter ve kuzgun. Onları büyüt ve evrimleştir.
+
+🌍 Altı diyar
+Efsanevi Ova, Büyülü Orman, Volkanik Topraklar, Ayaz Krallığı, Yeraltı Dünyası ve Gök Krallığı. Her birinin kendi canavarları, hikâyesi, müziği ve hükümdarı var.
+
+🎒 40 eşya ve tam setler
+Ekipman topla, yıldızlarla geliştir ve set bonuslarını aç.
+
+🏰 Boss Kulesi ve haftalık akın
+Kuleyi kat kat tırman, her hafta bir akın bossuyla savaş.
+
+🔮 Yeniden doğuş
+Baştan başla, ama daha güçlü. Ruhlar, yetenekler ve kalıntılar yeni turuna taşınır.
+
+💤 Sen dinlenirken altın birikir
+Oyun kapalıyken bile takımın savaşır. Geri dön ve altınını topla.
+
+📶 Oyun internet olmadan da çalışır. Reklamlar yalnızca bonus için izlemeyi sen seçtiğinde çıkar.
+
+🌐 Diller: Türkçe, İngilizce, Gürcüce, Rusça, Çince.
+
+Gürcistan’da bağımsız bir geliştirici tarafından yapıldı. Soru ve fikirlerin için: imamageishvili2@gmail.com

@@ -71,7 +71,7 @@ jobs:
       - name: Save the files
         uses: actions/upload-artifact@v4
         with:
-          name: mythic-legends-build-${{ github.run_number }}
+          name: phoenix-oath-build-${{ github.run_number }}
           path: |
             app/build/outputs/bundle/release/*.aab
             app/build/outputs/apk/release/*.apk

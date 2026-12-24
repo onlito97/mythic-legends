@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "MythicLegends"
+rootProject.name = "PhoenixOath"
 include ':app'

@@ -1,4 +1,4 @@
-/* Mythic Legends — Android back button, start-up, keyboard, service worker. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — Android back button, start-up, keyboard, service worker. Loaded in order by index.html; all files share one global scope. */
 /* Android back button (called from MainActivity) */
 window.appBack=function(){
  for(const id of ['ask','art-modal','map-modal','raid-modal','info','tut','daily-modal','quest-modal','tower-modal','slot-modal','wheel-modal']){const e=$(id);if(e&&!e.classList.contains('hidden')){if(id==='slot-modal')closeSlot();else if(id==='wheel-modal'){if(spinning)return true;closeWheel()}else if(id==='tower-modal'&&typeof towerBusy!=='undefined'&&towerBusy)return true;else e.classList.add('hidden');return true}}

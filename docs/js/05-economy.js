@@ -1,4 +1,4 @@
-/* Mythic Legends — upgrades, buying, rebirth. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — upgrades, buying, rebirth. Loaded in order by index.html; all files share one global scope. */
 // გმირის არჩევა ახლა მხოლოდ იმას ნიშნავს, ვისი აღჭურვილობა ჩანს ინვენტარში
 function selectHero(id){if(!S.unlocked.includes(id))return;S.hero=id;save();ui()}
 const UPK=[['hp','💚','სიცოცხლის აღდგენა'],['mp','🔷','მანის აღდგენა']],UPMAX=30;

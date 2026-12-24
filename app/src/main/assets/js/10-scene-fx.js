@@ -1,4 +1,4 @@
-/* Mythic Legends — scene effects, best upgrade hint, auto upgrade, hero skills. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — scene effects, best upgrade hint, auto upgrade, hero skills. Loaded in order by index.html; all files share one global scope. */
 /* v18: სცენა უფრო ცოცხალი: ნაპერწკლები, მონსტრის უნარების ეფექტები, ბოსის გამოჩენა, სიარული ტალღებს შორის, კომბო, დონის ამაღლება */
 /* v138: the scene's visibility is checked at most every 120 ms (each check forced a re-layout) */
 let _scv=null,_scvT=-1e9;const scVis=()=>{if(document.hidden)return false;const t=performance.now();if(t-_scvT>120){_scvT=t;const e=$('scene');_scv=!!(e&&e.offsetParent)}return _scv};

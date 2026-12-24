@@ -1,4 +1,4 @@
-/* Mythic Legends — English translation layer. Loaded in order by index.html; all files share one global scope. */
+/* Phoenix Oath — English translation layer. Loaded in order by index.html; all files share one global scope. */
 /* ===== i18n: English / Georgian =====
  The game is written in Georgian. In English mode every Georgian text that appears on screen
  is translated on the fly: 1) whole sentence templates (numbers -> {#}), 2) rules, 3) word/phrase dictionary. */
@@ -239,8 +239,8 @@ const I18N_W={ // words & phrases (longest match wins)
 'დასადასტურებლად ჩაწერეთ „წაშლა“':'Type “DELETE” to confirm','წაშლა':'Delete',
 'შენახვის კოდი დაკოპირდა':'Save code copied','კოდი ველშია: მონიშნეთ და დააკოპირეთ':'The code is in the box: select and copy it',
 'ჯერ ჩასვით შენახვის კოდი ველში':'Paste a save code into the box first','კოდი არასწორია':'This code is not valid','კოდი ვერ შეიქმნა':'Could not create the code',
-'შენახვა ვერ მოხერხდა':'Could not save',
-'მითიური ლეგენდები':'Mythic Legends','მითიური ველი':'Mythic Field','ტალღა':'Wave','პაუზა':'Pause','გაგრძელება':'Resume',
+'შენახვა ვერ მოხერხდა':'Could not save','🔒 კონფიდენციალურობის პოლიტიკა':'🔒 Privacy policy',
+'ფენიქსის ფიცი':'Phoenix Oath','მითიური ველი':'Mythic Field','ტალღა':'Wave','პაუზა':'Pause','გაგრძელება':'Resume',
 'ხელით შეტევა':'Attack','დარტყმა':'Strike','საბრძოლო ჟურნალი':'Battle log','გმირები':'Heroes',
 'გახსნა ითხოვს რეკორდულ ტალღას':'Unlocking needs a record wave','ცხოველები':'Pets','ასწავლეთ დონეები და გაზარდეთ ბონუსი':'Level them up to raise the bonus',
 'მაღაზია':'Shop','უნიკალური':'Unique','პრემიუმი':'Premium','ინვენტარი':'Inventory','ნივთები':'Items',
@@ -318,34 +318,59 @@ function trText0(v){
    _wre=new RegExp('(?<![\\u10A0-\\u10FF])(?:'+ks.join('|')+')(?![\\u10A0-\\u10FF])','g')}
   out=out.replace(_wre,m=>I18N_W[m])}
  return lead+out+trail}
+/* v144: more languages. ka = Georgian (the source), en = English (tables above), ru / tr / zh = from English via I18N_X */
+const LANGS=['ka','en','ru','tr','zh'],LANG_N={ka:'ქართული',en:'English',ru:'Русский',tr:'Türkçe',zh:'中文'};
+const isX=()=>LANG!=='ka'&&LANG!=='en'&&typeof I18N_X!=='undefined'&&I18N_X[LANG];
+const _xc={};const reEsc=k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function xPrep(l){if(_xc[l])return _xc[l];const D=I18N_X[l];
+ const R=D.R.map(([en,x])=>{const parts=en.split(/(\$\d)/);let re='';const order=[];for(const p of parts){const m=p.match(/^\$(\d)$/);if(m){re+='(.+?)';order.push(+m[1])}else re+=reEsc(p)}return [new RegExp('^'+re+'$'),x,order]});
+ const ks=Object.keys(D.E).filter(k=>k.length>=3&&/[A-Za-z]/.test(k)).sort((a,b)=>b.length-a.length).map(reEsc);
+ const RP=R.filter(([re])=>!/^\^\(|\(\.\+\?\)\$$/.test(re.source)).map(([re,x,o])=>[new RegExp(re.source.slice(1,-1),'g'),x,o]); // the same rules inside a longer text
+ return _xc[l]={D,R,RP,W:new RegExp('(?<![A-Za-z])(?:'+ks.join('|')+')(?![A-Za-z])','g'),C:new Map()}}
+/* v146: one whole phrase: exact text, text with numbers, a rule, or any of these after a leading emoji ("⚙️ Settings & save") */
+function xFull(P,c,deep){let o=P.D.E[c];if(o!=null)return o;
+ const nums=[],tpl=c.replace(I18N_NUM,x=>{nums.push(x);return '{#}'}),t=P.D.T[tpl];if(t!=null){let i=0;return t.replace(/\{#\}/g,()=>nums[i++]??'')}
+ for(const [re,x,order] of P.R){const mm=c.match(re);if(mm)return x.replace(/\$(\d)/g,(_,d)=>xCap(P,mm[order.indexOf(+d)+1]))}
+ if(!deep){const e=c.match(/^([^\p{L}\p{N}{+\-]+)(\p{L}[\s\S]*)$/u);if(e&&(o=xFull(P,e[2],1))!=null)return e[1]+o}
+ return null}
+function xCap(P,g){if(g==null)return '';if(P.D.E[g]!=null)return P.D.E[g];const e=g.match(/^([^\p{L}\p{N}]+)(\p{L}[\s\S]*)$/u);return e&&P.D.E[e[2]]!=null?e[1]+P.D.E[e[2]]:g}
+function trX(v){if(!/[A-Za-z]/.test(v))return v;const P=xPrep(LANG),h=P.C.get(v);if(h!==undefined)return h;
+ const m=v.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];let out=xFull(P,core);
+ if(out==null){out=core.includes(' · ')?core.split(' · ').map(sg=>xFull(P,sg)??sg).join(' · '):core; // "a · b · c": each part on its own first
+  for(const [re,x,order] of P.RP)out=out.replace(re,(...mm)=>x.replace(/\$(\d)/g,(_,d)=>xCap(P,mm[order.indexOf(+d)+1])));
+  const nums=[];const tp=out.replace(I18N_NUM,x=>{nums.push(x);return '{#}'});for(const k in P.D.T){if(k.length>6&&tp.includes(k)){let i=0;const before=tp.split(k)[0],nb=(before.match(/\{#\}/g)||[]).length;out=tp.replace(k,P.D.T[k]);out=out.replace(/\{#\}/g,()=>nums[i++]??'');break}}
+  out=out.replace(P.W,w=>P.D.E[w])}
+ out=m[1]+out+m[3];if(P.C.size>6000)P.C.clear();P.C.set(v,out);return out}
+const I18N_LAST=new WeakMap(); // what we wrote into a text node, so our own change is not translated twice
 const I18N_ORIG=new WeakMap();
 function trNode(n){
  const p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;
- const v=n.nodeValue;if(!I18N_GEO.test(v))return;
- let t;
- if(p.closest&&p.closest('[data-notr]'))t=v==='მებრძოლი'?'Warrior':v; // player names stay as typed
- else t=trText(v);
- if(t!==v){I18N_ORIG.set(n,v);n.nodeValue=t}}
+ const v=n.nodeValue;if(I18N_LAST.get(n)===v)return;const geo=I18N_GEO.test(v),x=isX();if(!geo&&!x)return;
+ let t=v;const notr=p.closest&&p.closest('[data-notr]');
+ if(notr)t=v==='მებრძოლი'?(x?(I18N_X[LANG].E.Warrior||'Warrior'):'Warrior'):v; // player names stay as typed
+ else{if(geo)t=trText(v);if(x)t=trX(t)}
+ if(t!==v){if(!I18N_ORIG.has(n))I18N_ORIG.set(n,v);I18N_LAST.set(n,t);n.nodeValue=t}}
 function trTree(root){
  if(root.nodeType===3)return trNode(root);
  if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.nodeName))return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trNode(n);
  const els=root.querySelectorAll?[root,...root.querySelectorAll('[placeholder],[title]')]:[];
- for(const e of els)for(const a of ['placeholder','title']){const v=e.getAttribute&&e.getAttribute(a);if(v&&I18N_GEO.test(v)){e.dataset['ka'+a]=v;e.setAttribute(a,trText(v))}}}
+ for(const e of els)for(const a of ['placeholder','title']){const v=e.getAttribute&&e.getAttribute(a);if(!v||e.dataset['ka'+a]!=null&&e.dataset['tr'+a]===v)continue;const geo=I18N_GEO.test(v),x=isX();if(!geo&&!x)continue;let t=geo?trText(v):v;if(x)t=trX(t);if(t!==v){if(e.dataset['ka'+a]==null)e.dataset['ka'+a]=v;e.dataset['tr'+a]=t;e.setAttribute(a,t)}}}
 let i18nObs=null;
+function i18nRestore(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const o=I18N_ORIG.get(n);if(o!=null){n.nodeValue=o;I18N_ORIG.delete(n);I18N_LAST.delete(n)}}
+ document.querySelectorAll('[data-kaplaceholder],[data-katitle]').forEach(e=>{for(const a of ['placeholder','title']){const v=e.dataset['ka'+a];if(v!=null){e.setAttribute(a,v);delete e.dataset['ka'+a];delete e.dataset['tr'+a]}}})}
 function applyLang(){
- document.documentElement.lang=LANG;
- document.title=LANG==='en'?'Mythic Legends':'მითიური ლეგენდები';
- const b=$('lang-btn');if(b)b.textContent=LANG==='en'?'EN':'KA';
- if(LANG==='en'){
+ document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
+ document.title=LANG==='ka'?'ფენიქსის ფიცი':'Phoenix Oath';
+ const b=$('lang-btn');if(b)b.textContent=LANG.toUpperCase();
+ i18nRestore();
+ if(LANG!=='ka'){
   trTree(document.body);
-  if(!i18nObs){i18nObs=new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trTree)}});
+  if(!i18nObs){i18nObs=new MutationObserver(ms=>{if(LANG==='ka')return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trTree)}});
    i18nObs.observe(document.body,{subtree:true,childList:true,characterData:true})}
- }else{
-  if(i18nObs){i18nObs.disconnect();i18nObs=null}
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
-  while(n=w.nextNode()){const o=I18N_ORIG.get(n);if(o!=null){n.nodeValue=o;I18N_ORIG.delete(n)}}
-  document.querySelectorAll('[data-kaplaceholder],[data-katitle]').forEach(e=>{for(const a of ['placeholder','title']){const v=e.dataset['ka'+a];if(v){e.setAttribute(a,v);delete e.dataset['ka'+a]}}})
- }}
-function setLang(l){LANG=l==='en'?'en':'ka';saveSettings();applyLang();try{ui();renderBoosts();if(!$('wheel-modal').classList.contains('hidden'))openWheel()}catch(e){}}
-function toggleLang(){setLang(LANG==='en'?'ka':'en');try{chapterTint();lastCh=null}catch(e){}}
+ }else if(i18nObs){i18nObs.disconnect();i18nObs=null}}
+/* first start: the phone's language (Georgian, English, Russian and its neighbours, Turkish, Chinese) */
+function langAuto(){const n=(navigator.language||'').toLowerCase();return /^ka/.test(n)?'ka':/^(ru|uk|be|kk|ky|uz|tg|hy|az)/.test(n)?'ru':/^tr/.test(n)?'tr':/^zh/.test(n)?'zh':'en'}
+function setLang(l){LANG=LANGS.includes(l)?l:'ka';saveSettings();applyLang();try{chapterTint();lastCh=null}catch(e){}try{ui();renderBoosts();if(!$('wheel-modal').classList.contains('hidden'))openWheel();if(!$('set-modal').classList.contains('hidden'))renderSettings()}catch(e){}}
+function toggleLang(){setLang(LANGS[(LANGS.indexOf(LANG)+1)%LANGS.length])}

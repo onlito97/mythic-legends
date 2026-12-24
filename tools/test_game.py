@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automatic checks for Mythic Legends (runs the real game in headless Chromium).
+"""Automatic checks for Phoenix Oath (runs the real game in headless Chromium).
 
   python3 tools/test_game.py                 # run all checks against app/src/main/assets
   python3 tools/test_game.py --update-golden # accept the current balance numbers as the new reference
